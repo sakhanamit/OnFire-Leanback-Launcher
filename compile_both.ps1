@@ -133,22 +133,16 @@ Build-Version "Fire TV Stick Lite & 4K (Fire OS 7)" 22 28 "OnFire-v1.1-FireTV-St
 # 3. Legacy Build (Older Android TV 5.0-8.0 & Fire TV Stick Gen 1/2 Fire OS 5)
 Build-Version "Legacy Android TV & Fire OS 5" 21 22 "OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk"
 
-# Copy newly built v1.1 APKs directly into releases/ directory
-Copy-Item "$RootDir\OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk" "$RootDir\releases\OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk" "$RootDir\releases\OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk" "$RootDir\releases\OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk" -Force
-
-# Also mirror to v1.0 naming for backwards compatibility with existing direct bookmarks
-Copy-Item "$RootDir\OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk" "$RootDir\OnFire-v1.0-Universal-GoogleTV-AndroidTV.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk" "$RootDir\OnFire-v1.0-FireTV-Stick-Lite-4K-FireOS7.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk" "$RootDir\OnFire-v1.0-Legacy-AndroidTV-FireOS5.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk" "$RootDir\releases\OnFire-v1.0-Universal-GoogleTV-AndroidTV.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk" "$RootDir\releases\OnFire-v1.0-FireTV-Stick-Lite-4K-FireOS7.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk" "$RootDir\releases\OnFire-v1.0-Legacy-AndroidTV-FireOS5.apk" -Force
+# Copy newly built v1.1 APKs directly into releases/v1.1/ directory
+if (-not (Test-Path "$RootDir\releases\v1.1")) { New-Item -ItemType Directory -Force -Path "$RootDir\releases\v1.1" | Out-Null }
+Copy-Item "$RootDir\OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk" "$RootDir\releases\v1.1\OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk" -Force
+Copy-Item "$RootDir\OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk" "$RootDir\releases\v1.1\OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk" -Force
+Copy-Item "$RootDir\OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk" "$RootDir\releases\v1.1\OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk" -Force
 
 Write-Host "`n========================================================" -ForegroundColor Green
-Write-Host " ALL OPTIMIZED SIGNED APKS READY IN '$RootDir\' & '$RootDir\releases\':" -ForegroundColor Green
+Write-Host " ALL OPTIMIZED SIGNED APKS READY IN '$RootDir\' & '$RootDir\releases\v1.1\':" -ForegroundColor Green
 Write-Host " 1. OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk  (Google TV, Android TV 9-14+, Fire OS 7/8)" -ForegroundColor White
 Write-Host " 2. OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk (Fire TV Stick Lite, 4K, Max Fire OS 7)" -ForegroundColor White
 Write-Host " 3. OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk     (Older Android TV 5-8 & Fire OS 5 Gen 1/2)" -ForegroundColor White
 Write-Host "========================================================`n" -ForegroundColor Green
+

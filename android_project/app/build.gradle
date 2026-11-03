@@ -40,7 +40,7 @@ android {
 
     applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "OnFire-v1.0-release.apk"
+            outputFileName = "OnFire-v1.1-release.apk"
         }
     }
 }
