@@ -148,13 +148,9 @@ public class MainActivity extends Activity {
         settings.setTextZoom(100);
 
         DisplayMetrics dm = getResources().getDisplayMetrics();
-        if (dm.densityDpi > 0) {
-            int targetScale = (int) (100 * (160.0 / dm.densityDpi));
-            mWebView.setInitialScale(Math.max(100, targetScale));
-        } else {
-            mWebView.setInitialScale(100);
-        }
-
+        // Removed setInitialScale to allow the viewport meta tag (width=1920) 
+        // to properly scale the 16:9 content to fit any TV screen resolution.
+        
         mWebView.setBackgroundColor(0xFF000000);
         mWebView.setLayerType(View.LAYER_TYPE_NONE, null);
         mWebView.setWebChromeClient(new WebChromeClient() {
@@ -339,12 +335,6 @@ public class MainActivity extends Activity {
                                 "com.google.android.youtube"          // Standard Android YouTube
                             );
                         } else if ("com.amazon.avod".equals(targetApp) || "com.amazon.amazonvideo.livingroom".equals(targetApp) || "prime_video".equalsIgnoreCase(targetApp) || "Prime Video".equalsIgnoreCase(targetApp)) {
-                            try {
-                                Intent primeWeb = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.primevideo.com"));
-                                primeWeb.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                startActivity(primeWeb);
-                                return;
-                            } catch (Exception ignored) {}
                             candidatePackages = Arrays.asList(
                                 "com.amazon.amazonvideo.livingroom",   // Official Google TV & Android TV Prime Video
                                 "com.amazon.avod"                     // Official Fire TV Prime Video
@@ -360,18 +350,21 @@ public class MainActivity extends Activity {
                                 "com.netflix.ninja",                  // Official Android TV / Google TV / Fire TV Netflix
                                 "com.netflix.mediaclient"
                             );
-                        } else if ("com.msl.sony".equals(targetApp) || "sonyliv".equalsIgnoreCase(targetApp)) {
+                        } else if ("com.msl.sony".equals(targetApp) || "com.onemainstream.sonyliv.android".equals(targetApp) || "sonyliv".equalsIgnoreCase(targetApp)) {
                             candidatePackages = Arrays.asList(
+                                "com.onemainstream.sonyliv.android",
                                 "com.msl.sony",
                                 "com.sonyliv"
                             );
-                        } else if ("com.graymatrix.did".equals(targetApp) || "zee5".equalsIgnoreCase(targetApp)) {
+                        } else if ("com.graymatrix.did".equals(targetApp) || "com.zee5.amazon".equals(targetApp) || "zee5".equalsIgnoreCase(targetApp)) {
                             candidatePackages = Arrays.asList(
+                                "com.zee5.amazon",
                                 "com.graymatrix.did",
                                 "com.zee5.tv"
                             );
-                        } else if ("info.aftvnews.downloader".equals(targetApp) || "downloader".equalsIgnoreCase(targetApp)) {
+                        } else if ("info.aftvnews.downloader".equals(targetApp) || "com.esaba.downloader".equals(targetApp) || "downloader".equalsIgnoreCase(targetApp)) {
                             candidatePackages = Arrays.asList(
+                                "com.esaba.downloader",
                                 "info.aftvnews.downloader"
                             );
                         } else if ("org.localsend.localsend_app".equals(targetApp) || "localsend".equalsIgnoreCase(targetApp)) {
@@ -396,7 +389,7 @@ public class MainActivity extends Activity {
                         }
 
                         // Web fallback for Prime Video
-                        if ("prime_video".equalsIgnoreCase(targetApp) || "com.amazon.avod".equals(targetApp) || "com.amazon.amazonvideo.livingroom".equals(targetApp)) {
+                        if ("prime_video".equalsIgnoreCase(targetApp) || "Prime Video".equalsIgnoreCase(targetApp) || "com.amazon.avod".equals(targetApp) || "com.amazon.amazonvideo.livingroom".equals(targetApp)) {
                             Intent primeWeb = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.primevideo.com"));
                             primeWeb.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                             startActivity(primeWeb);
@@ -1399,6 +1392,94 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "[]";
             }
+        }
+
+        /**
+         * Fetches fresh daily 1080p wallpapers from Google Chromecast Ambient Backdrop
+         * (with Bing Daily 1080p fallback) and delivers them to JS.
+         */
+        @JavascriptInterface
+        public void fetchDailyGoogleWallpaper() {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    JSONArray urls = new JSONArray();
+                    // 1. Primary: Google Chromecast / Google TV Ambient Backdrop
+                    try {
+                        URL gUrl = new URL("https://clients3.google.com/cast/chromecast/home");
+                        HttpURLConnection conn = (HttpURLConnection) gUrl.openConnection();
+                        conn.setRequestMethod("GET");
+                        conn.setConnectTimeout(5000);
+                        conn.setReadTimeout(5000);
+                        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)");
+                        if (conn.getResponseCode() == 200) {
+                            BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                            StringBuilder sb = new StringBuilder();
+                            String line;
+                            while ((line = reader.readLine()) != null) sb.append(line);
+                            reader.close();
+                            String body = sb.toString().replace("\\/", "/").replace("\\u003d", "=").replace("\\u0026", "&");
+                            java.util.regex.Matcher m = java.util.regex.Pattern
+                                .compile("https://lh[0-9]\\.googleusercontent\\.com/[A-Za-z0-9_\\-./=]+")
+                                .matcher(body);
+                            java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<String>();
+                            while (m.find() && seen.size() < 12) {
+                                String rawUrl = m.group();
+                                int eqIdx = rawUrl.indexOf('=');
+                                String cleanUrl = (eqIdx > 0 ? rawUrl.substring(0, eqIdx) : rawUrl) + "=w1920-h1080-no";
+                                seen.add(cleanUrl);
+                            }
+                            for (String u : seen) {
+                                urls.put(u);
+                            }
+                        }
+                    } catch (Exception ignored) {}
+
+                    // 2. Fallback: Bing Daily 1920x1080 Scenic Wallpapers
+                    if (urls.length() == 0) {
+                        try {
+                            URL bUrl = new URL("https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US");
+                            HttpURLConnection conn = (HttpURLConnection) bUrl.openConnection();
+                            conn.setRequestMethod("GET");
+                            conn.setConnectTimeout(5000);
+                            conn.setReadTimeout(5000);
+                            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Android TV)");
+                            if (conn.getResponseCode() == 200) {
+                                BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                                StringBuilder sb = new StringBuilder();
+                                String line;
+                                while ((line = reader.readLine()) != null) sb.append(line);
+                                reader.close();
+                                JSONObject root = new JSONObject(sb.toString());
+                                JSONArray images = root.optJSONArray("images");
+                                if (images != null) {
+                                    for (int i = 0; i < images.length(); i++) {
+                                        JSONObject img = images.optJSONObject(i);
+                                        if (img != null) {
+                                            String path = img.optString("url", "");
+                                            if (!path.isEmpty()) {
+                                                urls.put("https://www.bing.com" + path);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Exception ignored) {}
+                    }
+
+                    final String payload = urls.toString();
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (mWebView != null) {
+                                String js = "if (typeof window.onDailyGoogleWallpapersLoaded === 'function') { window.onDailyGoogleWallpapersLoaded("
+                                        + JSONObject.quote(payload) + "); }";
+                                mWebView.evaluateJavascript(js, null);
+                            }
+                        }
+                    });
+                }
+            }).start();
         }
     }
 

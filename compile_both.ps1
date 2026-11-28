@@ -1,8 +1,34 @@
 $RootDir = if ($PSScriptRoot) { $PSScriptRoot } else { "D:\android studio\New project" }
 $BuildTools = "$RootDir\build_tools\android-9"
 $AndroidJar = "$RootDir\build_tools\android.jar"
-$Javac = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\bin\javac.exe"
-$Java = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot\bin\java.exe"
+
+function Resolve-JavaTool($toolName) {
+    $cmd = Get-Command $toolName -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    if ($env:JAVA_HOME) {
+        $candidate = Join-Path $env:JAVA_HOME "bin\$toolName"
+        if (Test-Path $candidate) { return $candidate }
+    }
+    throw "Required tool '$toolName' not found on PATH or in `$env:JAVA_HOME\bin."
+}
+
+$Javac = Resolve-JavaTool "javac.exe"
+$Java = Resolve-JavaTool "java.exe"
+
+$D8Jar = "$BuildTools\lib\d8.jar"
+$ApkSignerJar = "$BuildTools\lib\apksigner.jar"
+$SdkBuildToolsRoot = Join-Path $env:LOCALAPPDATA "Android\Sdk\build-tools"
+if (Test-Path $SdkBuildToolsRoot) {
+    $PreferredBt = Join-Path $SdkBuildToolsRoot "35.0.0"
+    if (-not (Test-Path $PreferredBt)) {
+        $PreferredBt = Get-ChildItem $SdkBuildToolsRoot -Directory | Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty FullName
+    }
+    if ($PreferredBt) {
+        if (Test-Path "$PreferredBt\lib\d8.jar") { $D8Jar = "$PreferredBt\lib\d8.jar" }
+        if (Test-Path "$PreferredBt\lib\apksigner.jar") { $ApkSignerJar = "$PreferredBt\lib\apksigner.jar" }
+    }
+}
+
 $Keystore = "$RootDir\release-key.jks"
 $Project = "$RootDir\android_project"
 $ResDir = "$Project\app\src\main\res"
@@ -19,8 +45,8 @@ function Build-Version($versionLabel, $minSdk, $targetSdk, $outputApkName) {
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.onfire.launcher"
-    android:versionCode="2"
-    android:versionName="1.1.0">
+    android:versionCode="3"
+    android:versionName="1.2.0">
 
     <!-- Universal Android TV, Google TV & Fire TV Hardware Feature Declarations -->
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -100,7 +126,7 @@ function Build-Version($versionLabel, $minSdk, $targetSdk, $outputApkName) {
 
     Write-Host ">>> [3/6] Converting to DEX with D8 (min-api $minSdk)..." -ForegroundColor Yellow
     $classFiles = Get-ChildItem -Path $Obj -Filter "*.class" -Recurse | Select-Object -ExpandProperty FullName
-    & $Java -cp "$BuildTools\lib\d8.jar" com.android.tools.r8.D8 --release --min-api $minSdk --lib $AndroidJar --output $Bin $classFiles
+    & $Java -cp $D8Jar com.android.tools.r8.D8 --release --min-api $minSdk --lib $AndroidJar --output $Bin $classFiles
 
     Write-Host ">>> [4/6] Creating APK archive with assets..." -ForegroundColor Yellow
     & "$BuildTools\aapt.exe" package -f -M $manifestPath -S $ResDir -I $AndroidJar -A "$Project\app\src\main\assets" -F "$Bin\unaligned.apk"
@@ -113,9 +139,9 @@ function Build-Version($versionLabel, $minSdk, $targetSdk, $outputApkName) {
     & "$BuildTools\zipalign.exe" -f 4 "$Bin\unaligned.apk" $finalApkPath
 
     Write-Host ">>> [6/6] Signing with v1 + v2 schemes..." -ForegroundColor Yellow
-    & $Java -jar "$BuildTools\lib\apksigner.jar" sign --ks $Keystore --ks-pass pass:firetv123 --ks-key-alias firetv --key-pass pass:firetv123 --v1-signing-enabled true --v2-signing-enabled true $finalApkPath
+    & $Java -jar $ApkSignerJar sign --ks $Keystore --ks-pass pass:firetv123 --ks-key-alias firetv --key-pass pass:firetv123 --v1-signing-enabled true --v2-signing-enabled true $finalApkPath
 
-    & $Java -jar "$BuildTools\lib\apksigner.jar" verify --verbose $finalApkPath
+    & $Java -jar $ApkSignerJar verify --verbose $finalApkPath
     Write-Host ">>> Build and signature verified for $outputApkName" -ForegroundColor Green
 }
 
@@ -125,24 +151,24 @@ if (-not (Test-Path "$RootDir\releases")) {
 }
 
 # 1. Flagship Universal Build (All Google TVs, Android TVs 9-14+, Fire OS 7/8)
-Build-Version "Google TV & Android TV & Fire OS 7/8 Universal" 21 28 "OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk"
+Build-Version "Google TV & Android TV & Fire OS 7/8 Universal" 21 28 "OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk"
 
 # 2. Fire TV Dedicated Build (Fire TV Stick Lite / 4K / 4K Max / Cube Fire OS 7)
-Build-Version "Fire TV Stick Lite & 4K (Fire OS 7)" 22 28 "OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk"
+Build-Version "Fire TV Stick Lite & 4K (Fire OS 7)" 22 28 "OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk"
 
 # 3. Legacy Build (Older Android TV 5.0-8.0 & Fire TV Stick Gen 1/2 Fire OS 5)
-Build-Version "Legacy Android TV & Fire OS 5" 21 22 "OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk"
+Build-Version "Legacy Android TV & Fire OS 5" 21 22 "OnFire-v1.2-Legacy-AndroidTV-FireOS5.apk"
 
-# Copy newly built v1.1 APKs directly into releases/v1.1/ directory
-if (-not (Test-Path "$RootDir\releases\v1.1")) { New-Item -ItemType Directory -Force -Path "$RootDir\releases\v1.1" | Out-Null }
-Copy-Item "$RootDir\OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk" "$RootDir\releases\v1.1\OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk" "$RootDir\releases\v1.1\OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk" -Force
-Copy-Item "$RootDir\OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk" "$RootDir\releases\v1.1\OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk" -Force
+# Copy newly built v1.2 APKs directly into releases/v1.2/ directory
+if (-not (Test-Path "$RootDir\releases\v1.2")) { New-Item -ItemType Directory -Force -Path "$RootDir\releases\v1.2" | Out-Null }
+Copy-Item "$RootDir\OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk" "$RootDir\releases\v1.2\OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk" -Force
+Copy-Item "$RootDir\OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk" "$RootDir\releases\v1.2\OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk" -Force
+Copy-Item "$RootDir\OnFire-v1.2-Legacy-AndroidTV-FireOS5.apk" "$RootDir\releases\v1.2\OnFire-v1.2-Legacy-AndroidTV-FireOS5.apk" -Force
 
 Write-Host "`n========================================================" -ForegroundColor Green
-Write-Host " ALL OPTIMIZED SIGNED APKS READY IN '$RootDir\' & '$RootDir\releases\v1.1\':" -ForegroundColor Green
-Write-Host " 1. OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk  (Google TV, Android TV 9-14+, Fire OS 7/8)" -ForegroundColor White
-Write-Host " 2. OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk (Fire TV Stick Lite, 4K, Max Fire OS 7)" -ForegroundColor White
-Write-Host " 3. OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk     (Older Android TV 5-8 & Fire OS 5 Gen 1/2)" -ForegroundColor White
+Write-Host " ALL OPTIMIZED SIGNED APKS READY IN '$RootDir\' & '$RootDir\releases\v1.2\':" -ForegroundColor Green
+Write-Host " 1. OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk  (Google TV, Android TV 9-14+, Fire OS 7/8)" -ForegroundColor White
+Write-Host " 2. OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk (Fire TV Stick Lite, 4K, Max Fire OS 7)" -ForegroundColor White
+Write-Host " 3. OnFire-v1.2-Legacy-AndroidTV-FireOS5.apk     (Older Android TV 5-8 & Fire OS 5 Gen 1/2)" -ForegroundColor White
 Write-Host "========================================================`n" -ForegroundColor Green
 

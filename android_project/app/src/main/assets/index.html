@@ -2,8 +2,8 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>On Fire v1.1.0 - Liquid Glass TV Launcher</title>
+    <meta name="viewport" content="width=1920">
+    <title>On Fire v1.2 - Liquid Glass TV Launcher</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -11,7 +11,7 @@
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Playfair+Display:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Playfair+Display:wght@400;600;800&family=Nunito:wght@700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -41,7 +41,8 @@
         /* SCROLLABLE 10-FOOT TV VIEWPORT WITH HIDDEN SCROLLBAR */
         html {
             width: 1920px;
-            height: 100%;
+            height: 1080px;
+            aspect-ratio: 16 / 9;
             margin: 0;
             padding: 0;
             overflow: hidden !important;
@@ -52,7 +53,8 @@
 
         body {
             width: 1920px;
-            min-height: 100%;
+            height: 1080px;
+            aspect-ratio: 16 / 9;
             margin: 0;
             padding: 0;
             font-family: 'Inter', sans-serif;
@@ -98,15 +100,16 @@
             transition: opacity 0.8s ease-out;
         }
 
-        /* HARDWARE-ACCELERATED TRANSLUCENT GLASS CARDS */
+        /* HARDWARE-ACCELERATED TRANSLUCENT GLASS CARDS (60FPS TV-OPTIMIZED) */
         .glass-black-card {
             position: relative;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 18, 28, 0.72) 45%, rgba(6, 8, 14, 0.88) 100%);
-            border: 1.5px solid rgba(255, 255, 255, 0.22);
-            border-radius: 20px;
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18),
-                        0 8px 20px rgba(0, 0, 0, 0.55);
-            transition: transform 0.2s ease-out;
+            background: linear-gradient(145deg, rgba(36, 40, 52, 0.82) 0%, rgba(18, 20, 28, 0.88) 55%, rgba(10, 12, 18, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 22px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                        0 14px 36px rgba(0, 0, 0, 0.55);
+            transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1);
+            will-change: transform;
             overflow: hidden;
             contain: paint;
         }
@@ -116,13 +119,13 @@
             content: '';
             position: absolute;
             inset: 0;
-            border-radius: 20px;
-            background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 35%, transparent 60%);
+            border-radius: 22px;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 65%);
             pointer-events: none;
             z-index: 1;
         }
 
-        /* 16:9 ROUNDED BANNER APP TILE COMPONENT */
+        /* 16:9 ROUNDED BANNER APP TILE COMPONENT (APPLE TV tvOS POSTER STYLE) */
         .app-tile-wrapper {
             width: 304px;
             display: flex;
@@ -130,7 +133,6 @@
             align-items: center;
             box-sizing: border-box;
             outline: none !important;
-            transition: opacity 0.25s ease-out;
             cursor: pointer;
             position: relative;
         }
@@ -138,22 +140,38 @@
         .tile-banner-card {
             width: 304px;
             height: 171px; /* 16:9 landscape aspect ratio (304 * 9 / 16 = 171) */
-            border-radius: 18px; /* 16dp - 20dp smooth rounded corners */
+            border-radius: 22px; /* Apple TV smooth rounded corners */
             overflow: hidden; /* clip inner content to shape */
             position: relative;
-            background: #1E242B; /* fallback dark slate */
-            border: 2.5px solid transparent; /* unfocused: no border */
+            background: #1C1E26; /* fallback dark slate */
+            border: 2.5px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
             box-sizing: border-box;
-            transition: transform 150ms cubic-bezier(0.2, 0.9, 0.3, 1), border-color 150ms ease-out, box-shadow 150ms ease-out;
-            transform: scale(1.0); /* unfocused: scale 1.0x */
+            transition: transform 110ms cubic-bezier(0.2, 0.9, 0.3, 1);
+            transform: translateZ(0) scale(1.0);
+            will-change: transform;
             contain: layout paint;
         }
 
+        /* tvOS Specular Glass Sheen on App Tiles */
+        .tile-banner-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 35%, transparent 60%);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 5;
+        }
+
         .tile-banner-label {
-            margin-top: 8px; /* 8dp top margin */
-            font-size: 14px; /* 14sp */
-            font-weight: 500;
-            color: #E0E0E0;
+            margin-top: 9px; /* 9dp top margin */
+            font-size: 16px; /* 16sp crisp tvOS label */
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #F5F5F7;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
             text-align: center;
             width: 100%;
             max-width: 304px;
@@ -162,23 +180,22 @@
             text-overflow: ellipsis; /* single line with ellipsis */
             opacity: 0; /* unfocused: hide text label below the tile */
             visibility: hidden;
-            transition: opacity 150ms ease-out, visibility 150ms ease-out;
-            height: 20px;
-            line-height: 20px;
+            transition: opacity 110ms ease-out;
+            height: 22px;
+            line-height: 22px;
             pointer-events: none;
         }
 
-        /* Focused State:
-           - Scale 1.06x (150ms)
-           - 2.5dp crisp white border (#FFFFFF)
-           - Subtle elevation glow
-           - Reveal App Name centered directly below the tile (14sp, #E0E0E0, 8dp top margin, single line with ellipsis)
-        */
+        /* Focused State (Apple TV Parallax Lift + Specular Glow): */
         .app-tile-wrapper.focused .tile-banner-card {
-            transform: scale(1.06) !important;
-            border-color: #FFFFFF !important;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75), 0 0 16px rgba(255, 255, 255, 0.3) !important;
+            transform: translateZ(0) scale(1.07) translateY(-2px) !important;
+            border-color: rgba(255, 255, 255, 0.96) !important;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 255, 255, 0.28) !important;
             z-index: 40 !important;
+        }
+
+        .app-tile-wrapper.focused .tile-banner-card::after {
+            opacity: 0.75;
         }
 
         .app-tile-wrapper.focused .tile-banner-label {
@@ -233,11 +250,12 @@
             transition: transform 0.15s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.15s ease-out, border-color 0.15s ease-out !important;
         }
 
-        /* Subtle ring for header elements */
+        /* Subtle ring for header & weather elements (Apple TV white pill glow) */
         #profile-btn.focused, #btn-weather.focused {
             transform: scale(1.05) !important;
-            border: 2px solid rgba(56, 189, 248, 0.8) !important;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.5) !important;
+            border: 2px solid rgba(255, 255, 255, 0.95) !important;
+            background: rgba(44, 48, 60, 0.78) !important;
+            box-shadow: 0 0 32px rgba(255, 255, 255, 0.3), 0 18px 40px rgba(0, 0, 0, 0.7) !important;
         }
 
         /* APPLE TV (tvOS) WEATHER MODAL FOCUS & STYLES */
@@ -518,23 +536,116 @@
             filter: none;
         }
 
-        /* TOP-RIGHT DROPDOWN LIST ITEMS (CLEAN, NO BACKGROUND CARDS, NO BORDER) */
+        /* 6. IOS LOCK SCREEN ROUNDED FACE */
+        .clock-face-ios-rounded .clock-digit {
+            font-family: 'Nunito', 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 430px;
+            line-height: 0.85;
+            color: rgba(255, 255, 255, 0.96);
+            text-shadow: 0 8px 32px rgba(0,0,0,0.55);
+            letter-spacing: -6px;
+            margin: 0;
+        }
+        .clock-face-ios-rounded .clock-colon-box {
+            height: 300px;
+            gap: 34px;
+            padding: 0 18px;
+        }
+        .clock-face-ios-rounded .colon-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+        }
+
+        /* 7. IOS LOCK SCREEN STENCIL / RAIL FACE */
+        .clock-face-ios-rail .clock-digit {
+            font-family: 'Syne', 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 380px;
+            line-height: 0.88;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 6px 28px rgba(0,0,0,0.6);
+            letter-spacing: -8px;
+            margin: 0;
+        }
+        .clock-face-ios-rail .clock-colon-box {
+            height: 270px;
+            gap: 30px;
+            padding: 0 18px;
+        }
+        .clock-face-ios-rail .colon-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+        }
+
+        /* 8. VIVO ORIGINOS LOCK SCREEN BOLD FACE */
+        .clock-face-vivo-clock .clock-digit {
+            font-family: 'Outfit', 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 440px;
+            line-height: 0.85;
+            background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 60%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 8px 26px rgba(0,0,0,0.55));
+            letter-spacing: -10px;
+            margin: 0;
+        }
+        .clock-face-vivo-clock .clock-colon-box {
+            height: 300px;
+            gap: 34px;
+            padding: 0 18px;
+        }
+        .clock-face-vivo-clock .colon-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #38BDF8;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+        }
+
+        /* MACOS SYSTEM SETTINGS POPOVER & LIST ROWS (TV-SCALED, 60FPS) */
+        #launcher-settings-box {
+            background: rgba(26, 28, 34, 0.94);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 26px;
+            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            will-change: transform, opacity;
+        }
+        .macos-settings-group {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .macos-settings-group > .dropdown-row + .dropdown-row {
+            border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+        }
         .dropdown-row {
             background: transparent;
-            transition: background 0.15s ease-out, transform 0.15s ease-out;
+            transition: background 0.14s ease-out, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
             outline: none !important;
-            border: none !important;
+            border: none;
         }
         .dropdown-row.focused {
-            transform: scale(1.02) !important;
-            background: #2563eb !important; /* Clean solid blue highlight */
+            transform: scale(1.01) !important;
+            background: #0A84FF !important; /* macOS Accent Blue */
             color: #ffffff !important;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4) !important;
-            border: none !important;
-            border-color: transparent !important;
+            box-shadow: 0 4px 16px rgba(10, 132, 255, 0.4) !important;
             outline: none !important;
+            z-index: 5;
         }
         .dropdown-row.focused * {
+            color: #ffffff !important;
+        }
+        .dropdown-row.focused .macos-badge-pill {
+            background: rgba(255, 255, 255, 0.24) !important;
             color: #ffffff !important;
         }
 
@@ -586,24 +697,63 @@
         }
 
         
-        /* BOTTOM APPS DRAWER STRICTLY CLIPPED BELOW WEATHER WIDGET (STATIONARY HEADER) */
+        /* HERO CENTER BOX: SMOOTH PUSH-UP + DEPTH SCALE WHEN APPS DRAWER OPENS */
+        #hero-center-box {
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        body.apps-open #hero-center-box {
+            transform: translate3d(-50%, calc(-50% - 130px), 0) scale(0.88) !important;
+        }
+
+        /* TOP-RIGHT HOME SCREEN MACOS SETTINGS ICON (SQUIRCLE POPUP FOCUS LIKE APP TILES) */
+        #home-settings-btn,
+        #home-settings-btn.tv-focusable.focused {
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            transform: none !important;
+            outline: none !important;
+        }
+        #home-settings-btn .home-settings-squircle {
+            transition: transform 110ms cubic-bezier(0.2, 0.9, 0.3, 1), border-color 110ms ease-out, box-shadow 110ms ease-out;
+            will-change: transform;
+        }
+        #home-settings-btn.focused .home-settings-squircle {
+            transform: translateZ(0) scale(1.10) translateY(-2px) !important;
+            border: 2.5px solid rgba(255, 255, 255, 0.96) !important;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 255, 255, 0.32) !important;
+        }
+        #home-settings-btn .home-settings-label {
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 110ms ease-out, transform 110ms ease-out;
+        }
+        #home-settings-btn.focused .home-settings-label,
+        #home-settings-btn:hover .home-settings-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* BOTTOM APPS DRAWER: EXPANDED SPACE + FADES SMOOTHLY BEFORE PUSHED-UP WEATHER WIDGET */
         #apps-drawer {
             position: fixed;
             left: 0;
             right: 0;
             bottom: 0;
-            top: 745px;
-            height: 335px;
+            top: 555px;
+            height: 525px;
             width: 1920px;
             z-index: 35;
             pointer-events: none;
-            transform: translate3d(0, 100%, 0);
+            transform: translate3d(0, 56px, 0);
             opacity: 0;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease-out;
-            background: linear-gradient(to top, rgba(3, 7, 18, 0.98) 0%, rgba(3, 7, 18, 0.92) 200px, rgba(3, 7, 18, 0.75) 100%);
+            will-change: transform, opacity;
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease-out;
+            background: linear-gradient(to top, rgba(6, 8, 14, 0.96) 0%, rgba(6, 8, 14, 0.88) 62%, rgba(6, 8, 14, 0.48) 86%, rgba(6, 8, 14, 0) 100%);
             display: flex;
             flex-direction: column;
-            overflow: hidden; /* STRICT CLIPPING: nothing ever goes above top: 745px! */
+            overflow: hidden; /* STRICT CLIPPING: nothing ever reaches weather widget! */
         }
         #apps-drawer.open {
             transform: translate3d(0, 0, 0);
@@ -616,8 +766,8 @@
             overflow-y: auto;
             overflow-x: hidden;
             box-sizing: border-box;
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 16px, black 100%);
-            mask-image: linear-gradient(to bottom, transparent 0px, black 16px, black 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.35) 16px, rgba(0, 0, 0, 0.88) 34px, black 50px, black 100%);
+            mask-image: linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.35) 16px, rgba(0, 0, 0, 0.88) 34px, black 50px, black 100%);
         }
 
         /* Spin Animation for RAM Cleaner */
@@ -800,154 +950,172 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- TOP-RIGHT LIST-STYLE SETTINGS MENU (APPLE TV / FIRE TV STYLE)             -->
+    <!-- TOP-RIGHT MACOS SYSTEM SETTINGS POPOVER MENU (TV-SCALED 10-FOOT READABLE) -->
     <!-- ========================================================================= -->
-    <div id="launcher-settings-modal" onclick="if (event.target === this) closeLauncherSettings();" class="fixed inset-0 z-50 bg-black/60 opacity-0 pointer-events-none transition-opacity duration-200">
-        <div id="launcher-settings-box" class="absolute top-6 right-10 w-[580px] max-h-[980px] bg-[#0c101a]/95 border-2 border-white/20 rounded-3xl p-7 text-left shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-y-auto transform translate-y-[-10px] scale-95 transition-all duration-200">
+    <div id="launcher-settings-modal" onclick="if (event.target === this) closeLauncherSettings();" class="fixed inset-0 z-50 bg-black/55 opacity-0 pointer-events-none transition-opacity duration-200">
+        <div id="launcher-settings-box" class="absolute top-6 right-10 w-[760px] max-h-[1020px] p-7 text-left overflow-y-auto transform translate-y-[-10px] scale-95 transition-transform duration-200">
             
-            <!-- Header -->
-            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white shadow">
-                        <svg viewBox="0 0 100 100" class="h-6 w-6 text-white">
-                            <circle cx="50" cy="50" r="18" fill="white" opacity="0.95"/>
-                            <circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="5" opacity="0.7" stroke-dasharray="12 8"/>
-                            <circle cx="50" cy="50" r="38" fill="none" stroke="white" stroke-width="3" opacity="0.4" stroke-dasharray="8 10"/>
-                        </svg>
+            <!-- macOS Titlebar with Traffic Lights & System Settings Squircle -->
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/12">
+                <div class="flex items-center space-x-4">
+                    <!-- macOS Window Traffic Lights -->
+                    <div class="flex items-center space-x-2.5 mr-1" onclick="closeLauncherSettings();" title="Close">
+                        <span class="w-4 h-4 rounded-full bg-[#FF5F57] shadow-inner cursor-pointer hover:brightness-110 transition"></span>
+                        <span class="w-4 h-4 rounded-full bg-[#FEBC2E] shadow-inner"></span>
+                        <span class="w-4 h-4 rounded-full bg-[#28C840] shadow-inner"></span>
+                    </div>
+                    <!-- macOS System Settings Squircle Icon -->
+                    <div class="w-14 h-14 rounded-[15px] flex items-center justify-center shadow-lg border border-white/25 shrink-0" style="background: linear-gradient(180deg, #E5E7EB 0%, #9CA3AF 52%, #6B7280 100%);">
+                        <div class="w-11 h-11 rounded-[11px] flex items-center justify-center bg-[#2C2F36] shadow-inner">
+                            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none">
+                                <defs>
+                                    <linearGradient id="macGearGradHdr" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F9FAFB"/>
+                                        <stop offset="50%" stop-color="#D1D5DB"/>
+                                        <stop offset="100%" stop-color="#9CA3AF"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M27.2 6h9.6l1.4 6.2a20.4 20.4 0 0 1 4.9 2l5.3-3.4 6.8 6.8-3.4 5.3a20.4 20.4 0 0 1 2 4.9L60 29.2v9.6l-6.2 1.4a20.4 20.4 0 0 1-2 4.9l3.4 5.3-6.8 6.8-5.3-3.4a20.4 20.4 0 0 1-4.9 2L36.8 62h-9.6l-1.4-6.2a20.4 20.4 0 0 1-4.9-2l-5.3 3.4-6.8-6.8 3.4-5.3a20.4 20.4 0 0 1-2-4.9L4 38.8v-9.6l6.2-1.4a20.4 20.4 0 0 1 2-4.9l-3.4-5.3 6.8-6.8 5.3 3.4a20.4 20.4 0 0 1 4.9-2L27.2 6z" fill="url(#macGearGradHdr)"/>
+                                <circle cx="32" cy="34" r="10.5" fill="#1F2229" stroke="#6B7280" stroke-width="1.5"/>
+                                <circle cx="32" cy="34" r="5" fill="#9CA3AF"/>
+                            </svg>
+                        </div>
                     </div>
                     <div>
-                        <h3 class="text-4xl font-black text-white tracking-wide">Settings</h3>
-                        <p class="text-lg font-bold text-sky-400 mt-1">Launcher & Fire TV Stick System Settings</p>
+                        <h3 class="text-[32px] font-bold text-white tracking-tight leading-tight">System Settings</h3>
+                        <p class="text-[16px] font-medium text-white/60 mt-0.5">On Fire &amp; Fire TV Preferences</p>
                     </div>
                 </div>
-                <button onclick="closeLauncherSettings();" class="text-base font-black text-gray-200 bg-white/20 px-5 py-2.5 rounded-2xl hover:bg-white/20">
-                    ✕ ESC / Back
+                <button onclick="closeLauncherSettings();" class="text-[16px] font-semibold text-white/85 bg-white/12 hover:bg-white/22 border border-white/15 px-5 py-2 rounded-full transition cursor-pointer">
+                    Esc
                 </button>
             </div>
 
-            <!-- List Menu Body -->
+            <!-- macOS Grouped Inset List Body -->
             <div id="settings-menu-list" class="space-y-4">
                 
-                <!-- GROUP 1: FIRE TV STICK SETTINGS -->
+                <!-- GROUP 1: SYSTEM & NETWORK -->
                 <div>
-                    <span class="block text-xl font-black uppercase tracking-wider text-sky-400 mt-4 mb-3 px-2">
-                        <i class="fa-solid fa-fire mr-1.5 text-amber-400"></i>Fire TV Stick System Settings
+                    <span class="block text-[14px] font-semibold uppercase tracking-wider text-white/55 mb-2 px-3">
+                        System &amp; Device
                     </span>
-                    <div class="space-y-1">
-                        <!-- 1. All Settings (Mapped to Applications & Storage Shortcut) -->
-                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-7 py-6 rounded-2xl cursor-pointer text-gray-200 mb-3.5 min-h-[105px]" data-action="all_fire_tv_settings">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-gear text-sky-400 text-4xl w-12 text-center"></i>
+                    <div class="macos-settings-group">
+                        <!-- 1. All Fire TV Settings -->
+                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-6 py-3 cursor-pointer text-white/95" data-action="all_fire_tv_settings">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-[12px] bg-[#0A84FF] flex items-center justify-center text-white text-2xl shadow-sm shrink-0">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </span>
                                 <div>
-                                    <h4 class="text-[26px] font-black text-white leading-tight">All Fire TV Settings</h4>
-                                    <p class="text-[17px] font-bold text-gray-300 mt-1.5 leading-snug">Network, Display, Apps, Remotes & Preferences</p>
+                                    <h4 class="text-[24px] font-semibold text-white leading-tight">All Fire TV Settings</h4>
+                                    <p class="text-[16px] font-normal text-white/60 mt-0.5 leading-snug">Network, Display, Apps &amp; Remotes</p>
                                 </div>
                             </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+                            <i class="fa-solid fa-chevron-right text-base text-white/45"></i>
                         </div>
 
-
-
-                        <!-- 3. Network & Wi-Fi -->
-                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-7 py-6 rounded-2xl cursor-pointer text-gray-200 mb-3.5 min-h-[105px]" data-intent="android.settings.WIFI_SETTINGS">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-wifi text-emerald-400 text-4xl w-12 text-center"></i>
+                        <!-- 2. Network & Wi-Fi -->
+                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-6 py-3 cursor-pointer text-white/95" data-intent="android.settings.WIFI_SETTINGS">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-[12px] bg-[#30D158] flex items-center justify-center text-white text-2xl shadow-sm shrink-0">
+                                    <i class="fa-solid fa-wifi"></i>
+                                </span>
                                 <div>
-                                    <h4 class="text-[26px] font-black text-white leading-tight">Network & Wi-Fi</h4>
-                                    <p class="text-[17px] font-bold text-gray-300 mt-1.5 leading-snug">Wi-Fi connection & speed</p>
+                                    <h4 class="text-[24px] font-semibold text-white leading-tight">Wi-Fi &amp; Network</h4>
+                                    <p class="text-[16px] font-normal text-white/60 mt-0.5 leading-snug">Connection &amp; signal status</p>
                                 </div>
                             </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+                            <i class="fa-solid fa-chevron-right text-base text-white/45"></i>
                         </div>
 
-                        <!-- 4. My Fire TV -->
-                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-7 py-6 rounded-2xl cursor-pointer text-gray-200 mb-3.5 min-h-[105px]" data-intent="android.settings.DEVICE_INFO_SETTINGS">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-circle-info text-amber-400 text-4xl w-12 text-center"></i>
+                        <!-- 3. My Fire TV -->
+                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-6 py-3 cursor-pointer text-white/95" data-intent="android.settings.DEVICE_INFO_SETTINGS">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-[12px] bg-[#FF9F0A] flex items-center justify-center text-white text-2xl shadow-sm shrink-0">
+                                    <i class="fa-solid fa-tv"></i>
+                                </span>
                                 <div>
-                                    <h4 class="text-[26px] font-black text-white leading-tight">My Fire TV</h4>
-                                    <p class="text-[17px] font-bold text-gray-300 mt-1.5 leading-snug">About, restart & developer</p>
+                                    <h4 class="text-[24px] font-semibold text-white leading-tight">About &amp; Device</h4>
+                                    <p class="text-[16px] font-normal text-white/60 mt-0.5 leading-snug">System info, restart &amp; developer</p>
                                 </div>
                             </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+                            <i class="fa-solid fa-chevron-right text-base text-white/45"></i>
                         </div>
                     </div>
                 </div>
 
-                <!-- GROUP 2: LAUNCHER SETTINGS -->
+                <!-- GROUP 2: APPEARANCE & PERFORMANCE -->
                 <div>
-                    <span class="block text-xl font-black uppercase tracking-wider text-sky-400 mt-4 mb-3 px-2">
-                        <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-pink-400"></i>Launcher Customization
+                    <span class="block text-[14px] font-semibold uppercase tracking-wider text-white/55 mb-2 px-3">
+                        Appearance &amp; Performance
                     </span>
-                    <div class="space-y-1">
-                        <!-- 8. Clear RAM -->
-                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-7 py-6 rounded-2xl cursor-pointer text-gray-200 mb-3.5 min-h-[105px]" data-action="clear_ram">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-bolt text-emerald-400 text-4xl w-12 text-center"></i>
+                    <div class="macos-settings-group">
+                        <!-- 4. Clear RAM -->
+                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-6 py-3 cursor-pointer text-white/95" data-action="clear_ram">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-[12px] bg-[#34C759] flex items-center justify-center text-white text-2xl shadow-sm shrink-0">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </span>
                                 <div>
-                                    <h4 class="text-[26px] font-black text-emerald-300 leading-tight">Clear RAM & Cache</h4>
-                                    <p class="text-[17px] font-bold text-gray-300 mt-1.5 leading-snug">Free background memory instantly</p>
+                                    <h4 class="text-[24px] font-semibold text-white leading-tight">Memory &amp; Cache</h4>
+                                    <p class="text-[16px] font-normal text-white/60 mt-0.5 leading-snug">Free background RAM instantly</p>
                                 </div>
                             </div>
-                            <span class="text-sm font-black uppercase bg-emerald-500/25 text-emerald-300 px-5 py-2 rounded-xl">Boost</span>
+                            <span class="macos-badge-pill text-[15px] font-semibold bg-[#30D158]/20 text-[#30D158] px-4 py-1.5 rounded-full">Boost</span>
                         </div>
 
-                        <!-- 9. Wallpaper Theme (Cycle) -->
-                        <div tabindex="0" id="dropdown-theme-row" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-7 py-6 rounded-2xl cursor-pointer text-gray-200 mb-3.5 min-h-[105px]" data-action="toggle_theme">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-palette text-pink-400 text-4xl w-12 text-center"></i>
+                        <!-- 5. Clock Face (Cycle) -->
+                        <div tabindex="0" id="dropdown-clock-row" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-6 py-3 cursor-pointer text-white/95" data-action="toggle_clock">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-[12px] bg-[#64D2FF] flex items-center justify-center text-white text-2xl shadow-sm shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </span>
                                 <div>
-                                    <h4 class="text-[26px] font-black text-white leading-tight">Theme & Wallpaper</h4>
-                                    <p id="dropdown-theme-label" class="text-[17px] font-bold text-gray-300 mt-1.5 leading-snug">Alpine Glass</p>
+                                    <h4 class="text-[24px] font-semibold text-white leading-tight">Clock Face</h4>
+                                    <p id="dropdown-clock-label" class="text-[16px] font-normal text-white/60 mt-0.5 leading-snug">iOS Lock Screen Classic</p>
                                 </div>
                             </div>
-                            <span class="text-sm font-extrabold text-gray-200 bg-white/20 px-5 py-2 rounded-xl">Cycle</span>
+                            <span class="macos-badge-pill text-[15px] font-semibold text-white/85 bg-white/14 px-4 py-1.5 rounded-full">Cycle</span>
                         </div>
 
-                        <!-- 10. Clock Face (Cycle) -->
-                        <div tabindex="0" id="dropdown-clock-row" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-7 py-6 rounded-2xl cursor-pointer text-gray-200 mb-3.5 min-h-[105px]" data-action="toggle_clock">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-clock text-cyan-400 text-4xl w-12 text-center"></i>
+                        <!-- 7. Wallpaper Speed (Cycle) -->
+                        <div tabindex="0" id="dropdown-speed-row" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-6 py-3 cursor-pointer text-white/95" data-action="toggle_speed">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-[12px] bg-[#5E5CE6] flex items-center justify-center text-white text-2xl shadow-sm shrink-0">
+                                    <i class="fa-solid fa-photo-film"></i>
+                                </span>
                                 <div>
-                                    <h4 class="text-[26px] font-black text-white leading-tight">Clock Face Style</h4>
-                                    <p id="dropdown-clock-label" class="text-[17px] font-bold text-gray-300 mt-1.5 leading-snug">iPhone Classic (2X Scale)</p>
+                                    <h4 class="text-[24px] font-semibold text-white leading-tight">Auto Wallpaper</h4>
+                                    <p id="dropdown-speed-label" class="text-[16px] font-normal text-white/60 mt-0.5 leading-snug">Every 5 Minutes (Normal)</p>
                                 </div>
                             </div>
-                            <span class="text-sm font-extrabold text-gray-200 bg-white/20 px-5 py-2 rounded-xl">Cycle</span>
+                            <span class="macos-badge-pill text-[15px] font-semibold text-white/85 bg-white/14 px-4 py-1.5 rounded-full">Cycle</span>
                         </div>
 
-                        <!-- 11. Wallpaper Speed (Cycle) -->
-                        <div tabindex="0" id="dropdown-speed-row" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-7 py-6 rounded-2xl cursor-pointer text-gray-200 mb-3.5 min-h-[105px]" data-action="toggle_speed">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-image text-yellow-400 text-4xl w-12 text-center"></i>
+                        <!-- 8. Refresh Apps -->
+                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-6 py-3 cursor-pointer text-white/95" data-action="refresh_apps">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-[12px] bg-[#BF5AF2] flex items-center justify-center text-white text-2xl shadow-sm shrink-0">
+                                    <i class="fa-solid fa-arrows-rotate"></i>
+                                </span>
                                 <div>
-                                    <h4 class="text-[26px] font-black text-white leading-tight">Wallpaper Change Speed</h4>
-                                    <p id="dropdown-speed-label" class="text-[17px] font-bold text-gray-300 mt-1.5 leading-snug">Every 5 Minutes (Normal)</p>
+                                    <h4 class="text-[24px] font-semibold text-white leading-tight">Rescan Applications</h4>
+                                    <p class="text-[16px] font-normal text-white/60 mt-0.5 leading-snug">Reload installed apps from OS</p>
                                 </div>
                             </div>
-                            <span class="text-sm font-extrabold text-gray-200 bg-white/20 px-5 py-2 rounded-xl">Cycle</span>
-                        </div>
-
-                        <!-- 12. Refresh Apps -->
-                        <div tabindex="0" class="tv-focusable modal-setting-item dropdown-row flex items-center justify-between px-7 py-6 rounded-2xl cursor-pointer text-gray-200 mb-3.5 min-h-[105px]" data-action="refresh_apps">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-arrows-rotate text-violet-400 text-4xl w-12 text-center"></i>
-                                <div>
-                                    <h4 class="text-[26px] font-black text-white leading-tight">Rescan Installed Apps</h4>
-                                    <p class="text-[17px] font-bold text-gray-300 mt-1.5 leading-snug">Reload all apps from Fire TV OS</p>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-rotate text-xs text-gray-400"></i>
+                            <i class="fa-solid fa-rotate text-base text-white/45"></i>
                         </div>
                     </div>
                 </div>
 
                 <!-- CLOSE BUTTON -->
-                <div class="pt-2">
-                    <button id="modal-settings-close" onclick="closeLauncherSettings();" class="tv-focusable modal-setting-item dropdown-row w-full py-5 text-white hover:text-white text-xl font-black rounded-2xl transition-all flex items-center justify-center space-x-2 cursor-pointer bg-white/15 hover:bg-white/25 mt-2">
-                        <i class="fa-solid fa-arrow-left text-xs"></i>
-                        <span>Close Settings</span>
-                    </button>
+                <div class="pt-0.5">
+                    <div class="macos-settings-group">
+                        <button id="modal-settings-close" onclick="closeLauncherSettings();" class="tv-focusable modal-setting-item dropdown-row w-full py-3.5 text-white/95 text-[22px] font-semibold transition-all flex items-center justify-center space-x-2.5 cursor-pointer">
+                            <i class="fa-solid fa-xmark text-base"></i>
+                            <span>Done</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -990,6 +1158,27 @@
     <!-- ========================================================================= -->
     <section id="hero-section" class="fixed inset-0 w-[1920px] h-[1080px] pointer-events-none overflow-hidden" style="z-index: 30;">
         
+        <!-- TOP-RIGHT MACOS SYSTEM SETTINGS ICON (EASILY VISIBLE ON HOME SCREEN) -->
+        <button id="home-settings-btn" tabindex="0" data-action="launcher_settings" class="tv-focusable fixed top-8 right-12 z-40 pointer-events-auto flex flex-col items-center cursor-pointer bg-transparent border-0 p-0 focus:outline-none">
+            <div class="home-settings-squircle w-16 h-16 rounded-[18px] flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.65),0_0_20px_rgba(255,255,255,0.18)] border border-white/40" style="background: linear-gradient(180deg, #F3F4F6 0%, #9CA3AF 52%, #6B7280 100%);">
+                <div class="w-[54px] h-[54px] rounded-[14px] flex items-center justify-center bg-[#23262D] shadow-inner">
+                    <svg viewBox="0 0 64 64" class="w-10 h-10 drop-shadow" fill="none">
+                        <defs>
+                            <linearGradient id="macGearGradCorner" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="48%" stop-color="#D1D5DB"/>
+                                <stop offset="100%" stop-color="#9CA3AF"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M27.2 6h9.6l1.4 6.2a20.4 20.4 0 0 1 4.9 2l5.3-3.4 6.8 6.8-3.4 5.3a20.4 20.4 0 0 1 2 4.9L60 29.2v9.6l-6.2 1.4a20.4 20.4 0 0 1-2 4.9l3.4 5.3-6.8 6.8-5.3-3.4a20.4 20.4 0 0 1-4.9 2L36.8 62h-9.6l-1.4-6.2a20.4 20.4 0 0 1-4.9-2l-5.3 3.4-6.8-6.8 3.4-5.3a20.4 20.4 0 0 1-2-4.9L4 38.8v-9.6l6.2-1.4a20.4 20.4 0 0 1 2-4.9l-3.4-5.3 6.8-6.8 5.3 3.4a20.4 20.4 0 0 1 4.9-2L27.2 6z" fill="url(#macGearGradCorner)"/>
+                        <circle cx="32" cy="34" r="10.5" fill="#1C1F26" stroke="#6B7280" stroke-width="1.5"/>
+                        <circle cx="32" cy="34" r="5" fill="#9CA3AF"/>
+                    </svg>
+                </div>
+            </div>
+            <span class="home-settings-label mt-2 px-3 py-0.5 rounded-full bg-black/75 border border-white/20 text-[13px] font-semibold text-white shadow">Settings</span>
+        </button>
+
         <!-- TOP HEADER: BRAND PROFILE (LEFT) & STATUS (RIGHT) - REMOVED AS REQUESTED -->
         <header class="absolute top-6 left-14 right-14 flex justify-between items-center z-30 pointer-events-auto" style="display: none !important;">
             <div class="flex items-center space-x-3.5">
@@ -1045,47 +1234,46 @@
                 <span id="iphone-minutes" class="clock-digit">47</span>
             </div>
 
-            <!-- 3. GOOGLE WEATHER WIDGET (CENTERED BELOW CLOCK) -->
+            <!-- 3. GOOGLE WEATHER WIDGET (APPLE TV CONTROL PILL) -->
             <div id="weather-fixed-bar" class="flex items-center justify-center pointer-events-auto mt-4 mb-2">
-                <button id="btn-weather" onclick="openWeatherModal();" tabindex="0" class="tv-focusable inline-flex items-center space-x-5 px-12 py-3.5 rounded-full glass-black-card text-white border-2 border-white/35 cursor-pointer shadow-[0_15px_35px_rgba(0,0,0,0.7)] hover:border-white transition-all" data-action="weather">
-                    <svg class="w-11 h-11 shrink-0 drop-shadow" viewBox="0 0 24 24">
+                <button id="btn-weather" tabindex="0" class="tv-focusable inline-flex items-center space-x-5 px-10 py-3 rounded-full glass-black-card text-white cursor-pointer" data-action="weather">
+                    <svg class="w-9 h-9 shrink-0 drop-shadow" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.03h3.88c2.27-2.09 3.665-5.17 3.665-9.12z"/>
                         <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.03c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.27v3.12C3.26 21.36 7.33 24 12 24z"/>
                         <path fill="#FBBC05" d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.59H1.27C.46 8.2.005 10.04.005 12c0 1.96.46 3.8 1.265 5.41l4.01-3.12z"/>
                         <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.27 6.59l4.01 3.12c.95-2.83 3.6-4.96 6.72-4.96z"/>
                     </svg>
-                    <span id="weather-temp" class="text-white font-black text-4xl drop-shadow">24°C</span>
-                    <span id="weather-desc-text" class="text-sky-100 font-extrabold text-2xl drop-shadow">Sunny</span>
-                    <i id="weather-icon" class="fa-solid fa-cloud text-amber-300 text-3xl drop-shadow"></i>
-                    <span class="text-white/40 text-xl">•</span>
-                    <span class="flex items-center space-x-2 text-sky-200">
-                        <i class="fa-solid fa-location-dot text-red-400 text-xl"></i>
-                        <span id="weather-city" class="text-2xl font-black text-white">Deoband</span>
+                    <span id="weather-temp" class="text-white font-semibold text-3xl tracking-tight drop-shadow">24°C</span>
+                    <span id="weather-desc-text" class="text-white/90 font-medium text-xl drop-shadow">Sunny</span>
+                    <i id="weather-icon" class="fa-solid fa-cloud text-amber-300 text-2xl drop-shadow"></i>
+                    <span class="text-white/30 text-lg">•</span>
+                    <span class="flex items-center space-x-2 text-white/90">
+                        <i class="fa-solid fa-location-dot text-rose-400 text-lg"></i>
+                        <span id="weather-city" class="text-xl font-semibold text-white">Deoband</span>
                     </span>
-                    <span class="text-white/40 text-xl">•</span>
-                    <span id="weather-humidity-text" class="text-lg font-extrabold text-gray-200">67% Hum</span>
+                    <span class="text-white/30 text-lg">•</span>
+                    <span id="weather-humidity-text" class="text-base font-medium text-white/75">67% Hum</span>
                 </button>
             </div>
         </div>
     </section>
 
     <!-- ========================================================================= -->
-    <!-- APPLICATION SECTION: PINNED HEADER & CLIPPED SCROLL BELOW WEATHER WIDGET  -->
+    <!-- APPLICATION SECTION: FADES SMOOTHLY BEFORE REACHING WEATHER WIDGET        -->
     <!-- ========================================================================= -->
     <div id="apps-drawer">
-        <!-- Pinned / Stationary Header that NEVER scrolls up -->
-        <div id="apps-header-fixed" class="w-[1664px] mx-auto flex justify-between items-center pt-2 pb-2 px-1 shrink-0">
-            <h2 class="text-sm font-black tracking-wider uppercase text-gray-200 flex items-center space-x-2">
-                <i class="fa-solid fa-shapes text-sky-400 text-sm"></i>
-                <span>Applications</span>
+        <!-- Pinned / Stationary Header sitting below top fade zone -->
+        <div id="apps-header-fixed" class="w-[1664px] mx-auto flex justify-between items-center pt-6 pb-2 px-1 shrink-0">
+            <h2 class="text-[17px] font-semibold tracking-tight text-white/90 flex items-center space-x-2">
+                <span>Apps</span>
             </h2>
-            <span class="text-xs text-sky-300 font-extrabold bg-white/10 px-3.5 py-1 rounded-full border border-white/15">
-                Press UP to hide apps • 5 Cards Per Row
+            <span class="text-[12px] text-white/65 font-medium bg-white/[0.08] px-3.5 py-1 rounded-full border border-white/10">
+                Press Up to dismiss
             </span>
         </div>
 
         <div id="apps-drawer-scroll">
-            <div style="width: 1664px; margin: 0 auto; padding-top: 4px; padding-bottom: 24px;">
+            <div style="width: 1664px; margin: 0 auto; padding-top: 10px; padding-bottom: 24px;">
                 <div id="all-apps-grid" style="display: grid; grid-template-columns: repeat(5, 304px); column-gap: 36px; row-gap: 20px; justify-content: center; width: 1664px; margin: 0 auto;">
                     <!-- Injected dynamically with 16:9 Banner vs Icon Fallback Cards -->
                 </div>
@@ -1148,7 +1336,74 @@
         let currentWallpaperIndex = 0;
         let activeLayer = 1;
         let wallpaperTimer = null;
-        let currentWallpaperSpeed = localStorage.getItem('onfire_wallpaper_speed') || 'off';
+        let currentWallpaperSpeed = localStorage.getItem('onfire_wallpaper_speed') || 'normal';
+
+        // --- DAILY GOOGLE WALLPAPER ENGINE (CHECKS EVERY DAY FOR FRESH 1080P WALLPAPERS) ---
+        function getTodayDateKey() {
+            const d = new Date();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${d.getFullYear()}-${m}-${day}`;
+        }
+
+        function mergeDailyWallpapers(urls, applyImmediately = false) {
+            if (!Array.isArray(urls) || urls.length === 0) return;
+            urls.slice().reverse().forEach(u => {
+                if (typeof u === 'string' && u.startsWith('http') && !wallpaperList.includes(u)) {
+                    wallpaperList.unshift(u);
+                }
+            });
+            if (applyImmediately && wallpaperList.length > 0) {
+                const firstUrl = wallpaperList[0];
+                const nextLayerNum = activeLayer === 1 ? 2 : 1;
+                const currentLayerEl = document.getElementById(`bg-layer-${activeLayer}`);
+                const nextLayerEl = document.getElementById(`bg-layer-${nextLayerNum}`);
+                if (currentLayerEl && nextLayerEl) {
+                    const img = new Image();
+                    img.onload = () => {
+                        nextLayerEl.style.backgroundImage = `url('${firstUrl}')`;
+                        nextLayerEl.classList.remove('opacity-0');
+                        nextLayerEl.classList.add('opacity-100');
+                        setTimeout(() => {
+                            currentLayerEl.classList.remove('opacity-100');
+                            currentLayerEl.classList.add('opacity-0');
+                            activeLayer = nextLayerNum;
+                            currentWallpaperIndex = 0;
+                        }, 50);
+                    };
+                    img.src = firstUrl;
+                }
+            }
+        }
+
+        window.onDailyGoogleWallpapersLoaded = function(jsonStr) {
+            try {
+                const urls = JSON.parse(jsonStr);
+                if (Array.isArray(urls) && urls.length > 0) {
+                    localStorage.setItem('onfire_daily_wallpaper_date', getTodayDateKey());
+                    localStorage.setItem('onfire_daily_wallpapers', JSON.stringify(urls));
+                    mergeDailyWallpapers(urls, true);
+                }
+            } catch (e) {}
+        };
+
+        function checkDailyGoogleWallpaper() {
+            // Load cached daily wallpapers immediately if present
+            try {
+                const cached = JSON.parse(localStorage.getItem('onfire_daily_wallpapers') || '[]');
+                if (Array.isArray(cached) && cached.length > 0) {
+                    mergeDailyWallpapers(cached, false);
+                }
+            } catch (e) {}
+
+            const lastDate = localStorage.getItem('onfire_daily_wallpaper_date');
+            const today = getTodayDateKey();
+            if (lastDate !== today) {
+                if (window.Android && typeof window.Android.fetchDailyGoogleWallpaper === 'function') {
+                    window.Android.fetchDailyGoogleWallpaper();
+                }
+            }
+        }
 
         // --- 2. THEME ENGINE (ALPINE GLASS, SUNSET MINIMAL, SUBMERGED GLACIER, MIDNIGHT OLED) ---
         const themeWallpapers = {
@@ -1175,15 +1430,6 @@
             if (layer1 && wallpaperUrl) {
                 layer1.style.backgroundImage = `url('${wallpaperUrl}')`;
             }
-
-            // Update active state on theme buttons in settings
-            document.querySelectorAll('.theme-btn').forEach(btn => {
-                if (btn.getAttribute('data-theme') === theme) {
-                    btn.classList.add('setting-opt-active');
-                } else {
-                    btn.classList.remove('setting-opt-active');
-                }
-            });
         }
 
         function cycleWallpaper() {
@@ -1215,15 +1461,16 @@
         }
 
         function getWallpaperSpeedInterval(speed) {
-            if (speed === 'slow') return 600000; // 10 minutes
+            if (speed === '30s') return 30000;   // 30 seconds
             if (speed === 'fast') return 60000;  // 1 minute
+            if (speed === 'slow') return 600000; // 10 minutes
             if (speed === 'off' || speed === 'static') return 0;
             return 300000;                       // 5 minutes (normal)
         }
 
         function applyWallpaperSpeed(speed) {
-            const valid = ['off', 'static', 'slow', 'normal', 'fast'];
-            if (!valid.includes(speed)) speed = 'off';
+            const valid = ['off', 'static', '30s', 'fast', 'normal', 'slow'];
+            if (!valid.includes(speed)) speed = 'normal';
             currentWallpaperSpeed = speed;
             localStorage.setItem('onfire_wallpaper_speed', speed);
 
@@ -1233,6 +1480,9 @@
             }
             const interval = getWallpaperSpeedInterval(speed);
             if (interval > 0) {
+                // Preload next wallpaper so first transition is instant
+                const preload = new Image();
+                preload.src = wallpaperList[(currentWallpaperIndex + 1) % wallpaperList.length];
                 wallpaperTimer = setInterval(cycleWallpaper, interval);
             }
 
@@ -1245,11 +1495,11 @@
             });
         }
 
-        // --- 3. CLOCK FACES ENGINE (SAMSUNG ONE UI, VIVO ORIGINOS, IOS BOLD, IOS SERIF, MINIMAL, NEON) ---
+        // --- 3. CLOCK FACES ENGINE (IOS LOCK SCREEN, VIVO ORIGINOS, SAMSUNG ONE UI, MINIMAL, NEON) ---
         let currentClockFace = localStorage.getItem('onfire_clock_face') || 'iphone';
 
         function applyClockFace(face) {
-            const valid = ['iphone', 'samsung', 'vivo', 'ios-serif', 'minimal', 'neon', 'bold', 'retro'];
+            const valid = ['iphone', 'ios-rounded', 'ios-serif', 'ios-rail', 'vivo-clock', 'vivo', 'samsung', 'minimal', 'neon', 'bold', 'retro'];
             if (!valid.includes(face)) face = 'iphone';
             currentClockFace = face;
             localStorage.setItem('onfire_clock_face', face);
@@ -1730,30 +1980,28 @@
         const launcherSettingsBox = document.getElementById('launcher-settings-box');
         let isLauncherSettingsOpen = false;
         let currentSettingsIndex = 0;
+        let lastSettingsTrigger = null;
 
-        const themeCycleList = ['alpine', 'sunset', 'submerged', 'midnight'];
-        const themeLabels = {
-            'alpine': 'Alpine Glass (Default)',
-            'sunset': 'Sunset Minimal',
-            'submerged': 'Submerged Glacier',
-            'midnight': 'Midnight OLED'
-        };
-
-        const clockCycleList = ['iphone', 'samsung', 'vivo', 'ios-serif', 'minimal', 'neon'];
+        const clockCycleList = ['iphone', 'ios-rounded', 'ios-serif', 'ios-rail', 'vivo-clock', 'vivo', 'samsung', 'minimal', 'neon'];
         const clockLabels = {
-            'iphone': 'iOS Lock Screen Bold (2X)',
-            'samsung': 'Samsung One UI Modern',
-            'vivo': 'Vivo OriginOS Geometric',
+            'iphone': 'iOS Lock Screen Classic',
+            'ios-rounded': 'iOS Lock Screen Rounded',
             'ios-serif': 'iOS Editorial Serif',
+            'ios-rail': 'iOS Lock Screen Wide',
+            'vivo-clock': 'Vivo OriginOS Lock Screen',
+            'vivo': 'Vivo OriginOS Geometric',
+            'samsung': 'Samsung One UI Modern',
             'minimal': 'iOS Clean Minimal 100',
             'neon': 'Cyber Neon Glow'
         };
 
-        const speedCycleList = ['normal', 'fast', 'slow'];
+        const speedCycleList = ['30s', 'fast', 'normal', 'slow', 'off'];
         const speedLabels = {
-            'normal': 'Every 5 Minutes (Normal)',
+            '30s': 'Every 30 Seconds (Dynamic)',
             'fast': 'Every 1 Minute (Fast)',
-            'slow': 'Every 10 Minutes (Slow)'
+            'normal': 'Every 5 Minutes (Normal)',
+            'slow': 'Every 10 Minutes (Slow)',
+            'off': 'Off (Static Wallpaper)'
         };
 
         function getLauncherSettingsItems() {
@@ -1775,9 +2023,6 @@
         }
 
         function syncDropdownLabels() {
-            const themeLabel = document.getElementById('dropdown-theme-label');
-            if (themeLabel) themeLabel.textContent = themeLabels[currentTheme] || 'Alpine Glass';
-
             const clockLabel = document.getElementById('dropdown-clock-label');
             if (clockLabel) clockLabel.textContent = clockLabels[currentClockFace] || 'iPhone Classic (2X Scale)';
 
@@ -1785,7 +2030,8 @@
             if (speedLabel) speedLabel.textContent = speedLabels[currentWallpaperSpeed] || 'Every 5 Minutes (Normal)';
         }
 
-        window.openLauncherSettings = function() {
+        window.openLauncherSettings = function(triggerEl) {
+            lastSettingsTrigger = triggerEl || currentActiveElement || document.activeElement;
             isLauncherSettingsOpen = true;
             launcherSettingsModal.classList.remove('opacity-0', 'pointer-events-none');
             launcherSettingsBox.classList.remove('scale-95', 'translate-y-[-10px]');
@@ -1809,11 +2055,15 @@
                 document.activeElement.blur();
             }
 
+            const homeSettingsBtn = document.getElementById('home-settings-btn');
             if (isAppsDrawerOpen && cachedAllApps.length > 0) {
                 setFocus(cachedAllApps[0]);
+            } else if (lastSettingsTrigger === homeSettingsBtn && homeSettingsBtn) {
+                setFocus(homeSettingsBtn);
             } else if (cachedHeaderWeather) {
                 setFocus(cachedHeaderWeather);
             }
+            lastSettingsTrigger = null;
         };
 
         // Attach Click Listeners inside Top-Right Dropdown
@@ -1835,12 +2085,6 @@
                 }
                 if (action === 'clear_ram') {
                     runClearRamScript();
-                    return;
-                }
-                if (action === 'toggle_theme') {
-                    const nextIdx = (themeCycleList.indexOf(currentTheme) + 1) % themeCycleList.length;
-                    applyTheme(themeCycleList[nextIdx]);
-                    syncDropdownLabels();
                     return;
                 }
                 if (action === 'toggle_clock') {
@@ -1966,7 +2210,7 @@
             const action = el.getAttribute('data-action');
 
             if (action === 'launcher_settings') {
-                openLauncherSettings();
+                openLauncherSettings(el);
                 return;
             }
             if (action === 'all_fire_tv_settings') {
@@ -2106,25 +2350,42 @@
             let innerContent = '';
             if (app.action === 'show_all_apps') {
                 innerContent = `
-                    <div class="w-full h-full flex flex-col items-center justify-center p-3 select-none" style="background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);">
-                        <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center mb-2 shadow-lg">
-                            <i class="fa-solid fa-shapes text-2xl text-sky-400 drop-shadow"></i>
+                    <div class="w-full h-full flex flex-col items-center justify-center p-3 select-none" style="background: radial-gradient(circle at 50% 25%, #2D3B55 0%, #151B28 70%, #0D111A 100%);">
+                        <div class="w-16 h-16 rounded-[18px] bg-gradient-to-b from-[#38BDF8] to-[#0284C7] border border-white/30 flex items-center justify-center mb-2 shadow-[0_10px_22px_rgba(2,132,199,0.45)]">
+                            <i class="fa-solid fa-shapes text-3xl text-white drop-shadow"></i>
                         </div>
-                        <span class="text-[12px] font-black uppercase tracking-wider text-sky-200">Show All Apps</span>
+                        <span class="text-[13px] font-semibold tracking-tight text-white/95">All Apps</span>
                     </div>
                 `;
             } else if (app.action === 'launcher_settings') {
                 innerContent = `
-                    <div class="w-full h-full flex flex-col items-center justify-center p-3 select-none" style="background: linear-gradient(135deg, #242936 0%, #151821 100%);">
-                        <i class="fa-solid fa-gear text-5xl text-sky-400 drop-shadow-lg mb-2"></i>
-                        <span class="text-[12px] font-medium leading-tight text-center truncate max-w-[90%] text-white">Settings</span>
+                    <div class="w-full h-full flex flex-col items-center justify-center p-3 select-none" style="background: linear-gradient(155deg, #2B2E36 0%, #17191F 100%);">
+                        <div class="w-16 h-16 rounded-[18px] flex items-center justify-center shadow-[0_10px_24px_rgba(0,0,0,0.65)] border border-white/30 mb-2" style="background: linear-gradient(180deg, #F3F4F6 0%, #9CA3AF 52%, #6B7280 100%);">
+                            <div class="w-[54px] h-[54px] rounded-[14px] flex items-center justify-center bg-[#23262D] shadow-inner">
+                                <svg viewBox="0 0 64 64" class="w-10 h-10 drop-shadow" fill="none">
+                                    <defs>
+                                        <linearGradient id="macGearGradTile" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FFFFFF"/>
+                                            <stop offset="48%" stop-color="#D1D5DB"/>
+                                            <stop offset="100%" stop-color="#9CA3AF"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M27.2 6h9.6l1.4 6.2a20.4 20.4 0 0 1 4.9 2l5.3-3.4 6.8 6.8-3.4 5.3a20.4 20.4 0 0 1 2 4.9L60 29.2v9.6l-6.2 1.4a20.4 20.4 0 0 1-2 4.9l3.4 5.3-6.8 6.8-5.3-3.4a20.4 20.4 0 0 1-4.9 2L36.8 62h-9.6l-1.4-6.2a20.4 20.4 0 0 1-4.9-2l-5.3 3.4-6.8-6.8 3.4-5.3a20.4 20.4 0 0 1-2-4.9L4 38.8v-9.6l6.2-1.4a20.4 20.4 0 0 1 2-4.9l-3.4-5.3 6.8-6.8 5.3 3.4a20.4 20.4 0 0 1 4.9-2L27.2 6z" fill="url(#macGearGradTile)"/>
+                                    <circle cx="32" cy="34" r="10.5" fill="#1C1F26" stroke="#6B7280" stroke-width="1.5"/>
+                                    <circle cx="32" cy="34" r="5" fill="#9CA3AF"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="text-[13px] font-semibold tracking-tight leading-tight text-center truncate max-w-[90%] text-white/95">Settings</span>
                     </div>
                 `;
             } else if (app.action === 'clear_ram') {
                 innerContent = `
-                    <div class="w-full h-full flex flex-col items-center justify-center p-3 select-none" style="background: linear-gradient(135deg, #064E3B 0%, #03281E 100%);">
-                        <i id="ram-icon" class="fa-solid fa-bolt text-3xl text-emerald-300 drop-shadow mb-1.5"></i>
-                        <span id="ram-title" class="text-[12px] font-medium leading-tight text-center truncate max-w-[90%] text-emerald-200">Clear RAM</span>
+                    <div class="w-full h-full flex flex-col items-center justify-center p-3 select-none" style="background: radial-gradient(circle at 50% 25%, #065F46 0%, #064E3B 50%, #022C22 100%);">
+                        <div class="w-16 h-16 rounded-[18px] bg-gradient-to-b from-[#34D399] to-[#059669] border border-white/30 flex items-center justify-center mb-2 shadow-[0_10px_22px_rgba(5,150,105,0.45)]">
+                            <i id="ram-icon" class="fa-solid fa-bolt text-3xl text-white drop-shadow"></i>
+                        </div>
+                        <span id="ram-title" class="text-[13px] font-semibold tracking-tight leading-tight text-center truncate max-w-[90%] text-white/95">Clear RAM</span>
                     </div>
                 `;
             } else if (isPrime && (!tileData.hasBanner || !tileData.banner)) {
@@ -2144,21 +2405,27 @@
                 // 1. Native TV Banner Available: Render full-bleed using CenterCrop to fill the entire 16:9 card
                 innerContent = `<img src="${tileData.banner}" class="w-full h-full object-cover select-none pointer-events-none" alt="${app.name}" />`;
             } else {
-                // 2. No Banner (Standard Square Icon Fallback): Dynamically construct 16:9 banner card
-                const bgFill = tileData.bgColor || '#1E242B';
+                // 2. Apple TV (tvOS) Squircle Icon Card Fallback
+                const bgFill = tileData.bgColor || '#1C1F26';
                 const textColor = tileData.textColor || '#FFFFFF';
                 let iconHtml = '';
                 if (tileData.icon) {
-                    iconHtml = `<img src="${tileData.icon}" style="width: 38px; height: 38px; object-fit: contain;" class="drop-shadow-md select-none pointer-events-none" />`;
+                    iconHtml = `
+                        <div class="w-16 h-16 rounded-[18px] flex items-center justify-center overflow-hidden shadow-[0_10px_22px_rgba(0,0,0,0.45)] border border-white/25 bg-white/10">
+                            <img src="${tileData.icon}" style="width: 48px; height: 48px; object-fit: contain;" class="drop-shadow-md select-none pointer-events-none" />
+                        </div>`;
                 } else {
                     const letter = (app.name[0] || 'A').toUpperCase();
-                    iconHtml = `<div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff;">${letter}</div>`;
+                    iconHtml = `
+                        <div class="w-16 h-16 rounded-[18px] flex items-center justify-center font-bold text-2xl text-white shadow-[0_10px_22px_rgba(0,0,0,0.45)] border border-white/25" style="background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 100%);">
+                            ${letter}
+                        </div>`;
                 }
 
                 innerContent = `
-                    <div class="w-full h-full flex flex-col items-center justify-center p-3 select-none" style="background: ${bgFill};">
+                    <div class="w-full h-full flex flex-col items-center justify-center p-3 select-none" style="background: radial-gradient(circle at 50% 25%, rgba(255,255,255,0.14) 0%, transparent 65%), ${bgFill};">
                         ${iconHtml}
-                        <span class="mt-2 text-[12px] font-medium leading-tight text-center truncate max-w-[90%]" style="color: ${textColor};">${app.name}</span>
+                        <span class="mt-2 text-[13px] font-semibold tracking-tight leading-tight text-center truncate max-w-[90%]" style="color: ${textColor};">${app.name}</span>
                     </div>
                 `;
             }
@@ -2324,8 +2591,12 @@
         let cachedHeaderWeather = null;
         let isAppsDrawerOpen = false;
 
+        let lastDrawerRow = -1;
+
         function openAppsDrawer(targetEl = null) {
             isAppsDrawerOpen = true;
+            lastDrawerRow = -1;
+            document.body.classList.add('apps-open');
             const drawer = document.getElementById('apps-drawer');
             if (drawer) drawer.classList.add('open');
             const toFocus = targetEl || (cachedAllApps.length > 0 ? cachedAllApps[0] : null);
@@ -2334,10 +2605,12 @@
 
         function closeAppsDrawer() {
             isAppsDrawerOpen = false;
+            lastDrawerRow = -1;
+            document.body.classList.remove('apps-open');
             const drawer = document.getElementById('apps-drawer');
             if (drawer) drawer.classList.remove('open');
             const scrollBox = document.getElementById('apps-drawer-scroll');
-            if (scrollBox) scrollBox.scrollTo({ top: 0, behavior: 'smooth' });
+            if (scrollBox) scrollBox.scrollTop = 0;
             if (cachedHeaderWeather) setFocus(cachedHeaderWeather);
         }
 
@@ -2349,6 +2622,7 @@
 
         function setFocus(el) {
             if (!el) return;
+            if (currentActiveElement === el) return;
             if (currentActiveElement) {
                 currentActiveElement.classList.remove('focused');
             }
@@ -2359,21 +2633,23 @@
             } catch (e) {}
             playTvSound('focus');
 
-            // If element is inside the bottom apps drawer, scroll drawer internally smoothly
+            // Only scroll drawer when moving to a new row (avoids lag on Left/Right D-Pad)
             const aIdx = cachedAllApps.indexOf(el);
             if (aIdx >= 0) {
-                const scrollBox = document.getElementById('apps-drawer-scroll');
-                if (scrollBox) {
-                    const row = Math.floor(aIdx / 5);
-                    const targetY = row * 219;
-                    scrollBox.scrollTo({ top: targetY, behavior: 'smooth' });
+                const row = Math.floor(aIdx / 5);
+                if (row !== lastDrawerRow) {
+                    lastDrawerRow = row;
+                    const scrollBox = document.getElementById('apps-drawer-scroll');
+                    if (scrollBox) {
+                        scrollBox.scrollTo({ top: row * 219, behavior: 'smooth' });
+                    }
                 }
             }
 
             if (isAllAppsModalOpen) {
                 const modalScroll = document.getElementById('modal-apps-scroll');
                 if (modalScroll && el && modalScroll.contains(el)) {
-                    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    el.scrollIntoView({ behavior: 'auto', block: 'nearest' });
                 }
             }
         }
@@ -2426,6 +2702,11 @@
             const isEnter = keyCode === 23 || keyCode === 66 || keyCode === 13 || keyCode === 160 || keyName === 'Enter';
             const isBack = keyCode === 4 || keyCode === 27 || keyName === 'Escape' || keyName === 'Back' || keyName === 'GoBack';
             const isMenu = keyCode === 82 || keyName === 'Menu';
+
+            const isTypingInWeatherInput = isWeatherModalOpen && typeof weatherInput !== 'undefined' && weatherInput && document.activeElement === weatherInput;
+            if (isTypingInWeatherInput && !isDown && !isUp && !isLeft && !isRight && !isEnter && !isBack) {
+                return;
+            }
 
             if (e && typeof e.preventDefault === 'function') {
                 e.preventDefault();
@@ -2576,6 +2857,7 @@
             }
 
             let aIdx = cachedAllApps.indexOf(currentActiveElement);
+            const homeSettingsBtn = document.getElementById('home-settings-btn');
 
             // UP ARROW: Navigate up or slide down drawer to leave
             if (isUp) {
@@ -2586,6 +2868,8 @@
                         // In top row of apps: close drawer, return to weather
                         closeAppsDrawer();
                     }
+                } else if (currentActiveElement === cachedHeaderWeather && homeSettingsBtn) {
+                    setFocus(homeSettingsBtn);
                 }
                 return;
             }
@@ -2593,8 +2877,12 @@
             // DOWN ARROW: Open drawer from home or navigate rows
             if (isDown) {
                 if (!isAppsDrawerOpen) {
-                    // Pressing DOWN on Home Screen: Slide up the app section
-                    openAppsDrawer();
+                    if (currentActiveElement === homeSettingsBtn && cachedHeaderWeather) {
+                        setFocus(cachedHeaderWeather);
+                    } else {
+                        // Pressing DOWN on Home Screen: Slide up the app section
+                        openAppsDrawer();
+                    }
                 } else if (aIdx !== -1) {
                     if (aIdx + 5 < cachedAllApps.length) {
                         setFocus(cachedAllApps[aIdx + 5]);
@@ -2607,7 +2895,9 @@
 
             // LEFT ARROW
             if (isLeft) {
-                if (isAppsDrawerOpen && aIdx > 0) {
+                if (!isAppsDrawerOpen && currentActiveElement === homeSettingsBtn && cachedHeaderWeather) {
+                    setFocus(cachedHeaderWeather);
+                } else if (isAppsDrawerOpen && aIdx > 0) {
                     setFocus(cachedAllApps[aIdx - 1]);
                 }
                 return;
@@ -2615,7 +2905,9 @@
 
             // RIGHT ARROW
             if (isRight) {
-                if (isAppsDrawerOpen && aIdx !== -1 && aIdx < cachedAllApps.length - 1) {
+                if (!isAppsDrawerOpen && currentActiveElement === cachedHeaderWeather && homeSettingsBtn) {
+                    setFocus(homeSettingsBtn);
+                } else if (isAppsDrawerOpen && aIdx !== -1 && aIdx < cachedAllApps.length - 1) {
                     setFocus(cachedAllApps[aIdx + 1]);
                 }
                 return;
@@ -2680,6 +2972,8 @@
             initDeviceEnvironment();
             applyTheme(currentTheme);
             applyClockFace(currentClockFace);
+            checkDailyGoogleWallpaper();
+            setInterval(checkDailyGoogleWallpaper, 3600000); // Re-check every hour for new day
             applyWallpaperSpeed(currentWallpaperSpeed);
             applyCardSize(currentCardSize);
                         renderAllInstalledApps();

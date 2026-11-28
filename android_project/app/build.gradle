@@ -8,8 +8,8 @@ android {
         applicationId "com.onfire.launcher"
         minSdkVersion 22       // Android 5.1 Lollipop (Fire OS 5)
         targetSdkVersion 22    // Direct Fire OS 5 runtime compatibility
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 3
+        versionName "1.2.0"
 
         ndk {
             abiFilters 'armeabi-v7a' // Fire TV Stick 1st Gen Broadcom BCM28155
@@ -40,7 +40,7 @@ android {
 
     applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "OnFire-v1.1-release.apk"
+            outputFileName = "OnFire-v1.2-release.apk"
         }
     }
 }
