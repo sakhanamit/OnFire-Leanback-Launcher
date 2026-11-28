@@ -3,197 +3,850 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>On Fire — v1.2.0 Release</title>
+  <title>On Fire v1.2.0 — Liquid Glass TV Launcher</title>
   <meta name="description" content="On Fire Leanback TV Launcher v1.2.0 — Apple TV & macOS style UI, Daily Google Wallpaper Engine, and iOS/Vivo lock screen clocks for Fire TV, Google TV, and Android TV." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
-      --panel: rgba(15, 23, 42, 0.8);
-      --panel-border: rgba(255,255,255,0.12);
-      --text: #e5edf8;
-      --muted: #a9b6c7;
-      --orange: #ff7a18;
-      --orange-2: #ff4d2d;
-      --green: #38d39f;
-      --shadow: rgba(0,0,0,0.4);
+      --bg: #05070e;
+      --surface: rgba(20, 24, 36, 0.72);
+      --surface-hover: rgba(30, 36, 54, 0.88);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text: #f5f7fb;
+      --muted: #9aa7bd;
+      --accent: #ff6a2b;
+      --accent-2: #ff3d54;
+      --blue: #0a84ff;
+      --green: #30d158;
+      --radius-lg: 24px;
+      --radius-md: 18px;
     }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Inter, Arial, sans-serif;
-      background: radial-gradient(circle at top, rgba(255,122,24,0.18), transparent 35%),
-                  linear-gradient(180deg, #070b14 0%, #0d111b 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(255, 106, 43, 0.18), transparent 60%),
+        radial-gradient(850px 540px at 85% 5%, rgba(10, 132, 255, 0.14), transparent 60%),
+        linear-gradient(180deg, #05070e 0%, #090d18 55%, #05070e 100%);
       color: var(--text);
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 32px 20px;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
     }
-    .wrap {
-      width: min(980px, 100%);
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid var(--panel-border);
-      border-radius: 24px;
-      box-shadow: 0 20px 60px var(--shadow);
-      overflow: hidden;
-      backdrop-filter: blur(10px);
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1140px, 100% - 40px);
+      margin: 0 auto;
     }
-    .header {
-      padding: 22px 28px 12px;
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      background: rgba(5, 7, 14, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
       display: flex;
       align-items: center;
-      gap: 14px;
-      border-bottom: 1px solid var(--panel-border);
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
     }
-    .logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ff7a18, #ff4d2d);
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
       place-items: center;
+      box-shadow: 0 6px 20px rgba(255, 106, 43, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ver-pill {
+      font-size: 0.72rem;
       font-weight: 700;
-      color: white;
-      box-shadow: 0 8px 30px rgba(255, 122, 24, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 106, 43, 0.14);
+      border: 1px solid rgba(255, 106, 43, 0.35);
+      color: #ffb088;
     }
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 3vw, 3.3rem);
-      line-height: 1.1;
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
     }
-    .badge {
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #070a12 !important;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .nav-cta:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255,122,24,0.4);
-      background: rgba(255,122,24,0.08);
-      color: #ffb26b;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
       font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 18px 0 12px;
+      font-weight: 600;
+      color: #d6e0f0;
+      margin-bottom: 20px;
     }
-    .content {
-      padding: 28px;
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
     }
-    p {
+
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 820px;
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      background: linear-gradient(180deg, #ffffff 0%, #c6d0e2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0 auto 28px;
+      max-width: 660px;
       color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin: 0 0 22px;
+      font-size: 1.08rem;
     }
-    .actions {
+
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 30px rgba(255, 77, 45, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(255, 77, 45, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+    }
+
+    /* Stats Strip */
+    .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto 48px;
     }
-    .button {
+
+    .stat {
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Interactive TV Mockup */
+    .tv-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.32), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(255, 106, 43, 0.25), transparent 55%),
+        #0b1220;
+      text-align: left;
+      user-select: none;
+    }
+
+    .tv-top-right {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #f3f4f6 0%, #9ca3af 55%, #6b7280 100%);
+      display: grid;
+      place-items: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .tv-top-right-inner {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #23262d;
+      display: grid;
+      place-items: center;
+    }
+
+    .tv-hero-center {
+      position: absolute;
+      top: 34%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 100%;
+    }
+
+    .tv-date {
+      font-size: clamp(0.75rem, 1.3vw, 1.05rem);
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .tv-clock {
+      font-size: clamp(3rem, 8.2vw, 6.8rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: #fff;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s ease;
+    }
+
+    .tv-clock.face-vivo { font-family: 'Outfit', sans-serif; color: #e2e8f0; }
+    .tv-clock.face-serif { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: -0.01em; }
+
+    .tv-weather-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(20, 24, 34, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: clamp(0.7rem, 1.1vw, 0.92rem);
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .tv-drawer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 36px 22px;
+      background: linear-gradient(to top, rgba(5, 7, 14, 0.96) 0%, rgba(5, 7, 14, 0.78) 65%, transparent 100%);
+    }
+
+    .tv-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 12px;
+    }
+
+    .tv-apps-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .tv-tile {
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      color: white;
-      background: linear-gradient(135deg, rgba(255,122,24,0.14), rgba(255,77,45,0.18));
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px;
-      padding: 18px 18px;
-      min-height: 80px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      justify-content: center;
+      font-weight: 800;
+      font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
-    .button:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255,255,255,0.22);
+
+    .tv-tile.focused {
+      transform: scale(1.06);
+      border-color: #fff;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 255, 255, 0.25);
     }
-    .icon {
+
+    .preview-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active, .chip-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0 auto;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .card-badge {
       width: 44px;
       height: 44px;
       border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
       font-weight: 700;
-      background: rgba(255,255,255,0.06);
+      letter-spacing: -0.01em;
     }
-    .icon.amazon { background: rgba(255,166,0,0.12); color: #ffb33d; }
-    .icon.android { background: rgba(56,211,159,0.12); color: #67ecb3; }
-    .icon.legacy { background: rgba(148,163,184,0.12); color: #dfe7f4; }
-    .label {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #d0d9e7;
-      opacity: 0.85;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .value {
-      font-weight: 700;
-      font-size: 1.02rem;
-      line-height: 1.3;
-    }
-    .meta {
-      margin-top: 22px;
-      color: #7ff0bd;
+
+    .card p {
+      margin: 0;
       font-size: 0.92rem;
-      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.55;
     }
-    .meta strong { color: #dffaf1; }
-    @media (max-width: 640px) {
-      .header { padding: 18px 18px 12px; }
-      .content { padding: 20px 18px 24px; }
+
+    /* Screenshots */
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .shot {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .shot img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .shot-cap {
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #d6e0f0;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Download Section */
+    .download-box {
+      padding: 36px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(22, 27, 42, 0.9), rgba(10, 14, 24, 0.95));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .dl-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .dl-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .dl-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .tag-fire { background: rgba(255, 153, 0, 0.16); color: #ffb347; }
+    .tag-gtv { background: rgba(10, 132, 255, 0.18); color: #64b5ff; }
+    .tag-legacy { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+
+    .dl-card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .dl-card p { margin: 0 0 18px; font-size: 0.85rem; color: var(--muted); }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #fff;
+    }
+
+    .dl-card:hover .dl-btn {
+      background: var(--blue);
+    }
+
+    .adb-bar {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .bento, .dl-grid { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .tv-apps-row { grid-template-columns: repeat(3, 1fr); }
+      .tv-tile:nth-child(n+4) { display: none; }
+      .nav-links a:not(.nav-cta) { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="header">
-      <div class="logo">🔥</div>
-      <div>
-        <strong>On Fire</strong>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-icon">
+          <img src="logo.png" alt="On Fire" onerror="this.style.display='none'; this.parentElement.textContent='🔥';" />
+        </span>
+        <span>On Fire</span>
+        <span class="ver-pill">v1.2.0</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Showcase</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" href="#download">Get v1.2.0</a>
       </div>
     </div>
+  </nav>
 
-    <div class="content">
-      <div class="badge">Latest release • v1.2.0</div>
-      <h1>On Fire Leanback TV Launcher</h1>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="dot-live"></span>
+        <span>Release v1.2.0 • Fire OS, Google TV &amp; Android TV</span>
+      </div>
+      <h1>Zero-Bloat, Liquid Glass TV Launcher.</h1>
       <p>
-        The latest production release is <strong>v1.2.0</strong> — featuring an Apple TV (tvOS) look &amp; feel,
-        a TV-scaled macOS System Settings menu &amp; top-right squircle icon, smooth clock/weather push-up with expanded app rows,
-        a Daily Google Wallpaper Engine, and new iOS &amp; Vivo lock screen clock fonts.
+        Apple TV aesthetics meet macOS System Settings. Replace sponsored trailers and sluggish stock menus
+        with a locked 60 FPS, ~12 MB launcher featuring a Daily Google Wallpaper Engine and iOS/Vivo lock screen clocks.
       </p>
 
-      <div class="actions">
-        <a class="button" href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk">
-          <div class="icon amazon">A</div>
-          <div>
-            <span class="label">Download for</span>
-            <span class="value">Fire TV Stick (Fire OS 7/8)</span>
-          </div>
-        </a>
-
-        <a class="button" href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk">
-          <div class="icon android">G</div>
-          <div>
-            <span class="label">Download for</span>
-            <span class="value">Google TV & Android TV</span>
-          </div>
-        </a>
-
-        <a class="button" href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-Legacy-AndroidTV-FireOS5.apk">
-          <div class="icon legacy">L</div>
-          <div>
-            <span class="label">Download for</span>
-            <span class="value">Legacy Fire OS 5 / Android TV</span>
-          </div>
-        </a>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#download">Download v1.2.0 APKs</a>
+        <a class="btn-secondary" href="https://github.com/sakhanamit/OnFire-Leanback-Launcher" target="_blank" rel="noopener">Star on GitHub</a>
       </div>
 
-      <div class="meta"><strong>Current release:</strong> v1.2.0 • Signed Production APKs</div>
+      <div class="stats">
+        <div class="stat"><strong>~181 KB</strong><span>Signed APK Size</span></div>
+        <div class="stat"><strong>~12 MB</strong><span>RAM Footprint</span></div>
+        <div class="stat"><strong>60 FPS</strong><span>Hardware Composited</span></div>
+        <div class="stat"><strong>100%</strong><span>Ad-Free Forever</span></div>
+      </div>
+
+      <div class="tv-frame" aria-label="On Fire v1.2.0 Interactive Preview">
+        <div class="tv-top-right" title="macOS System Settings">
+          <div class="tv-top-right-inner">⚙️</div>
+        </div>
+
+        <div class="tv-hero-center">
+          <div class="tv-date" id="preview-date">Saturday, November 28</div>
+          <div class="tv-clock" id="preview-clock">08:47</div>
+          <div class="tv-weather-pill">
+            <span>G</span>
+            <strong>24°C</strong>
+            <span>Clear ☀️</span>
+            <span style="opacity:0.4">•</span>
+            <span>Deoband</span>
+          </div>
+        </div>
+
+        <div class="tv-drawer">
+          <div class="tv-drawer-head">
+            <span>Apps</span>
+            <span>Press Up to dismiss</span>
+          </div>
+          <div class="tv-apps-row">
+            <div class="tv-tile focused" style="background: linear-gradient(135deg, #2563eb, #ec4899);">JioHotstar</div>
+            <div class="tv-tile" style="background: #111827;">NET MIRROR</div>
+            <div class="tv-tile" style="background: #ea580c;">Downloader</div>
+            <div class="tv-tile" style="background: #fff; color: #dc2626;">▶ YouTube</div>
+            <div class="tv-tile" style="background: linear-gradient(145deg, #1e293b, #0f172a);">All Apps</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-controls">
+        <button class="chip-btn active" onclick="setPreviewClock('classic', this)">iOS Classic Clock</button>
+        <button class="chip-btn" onclick="setPreviewClock('vivo', this)">Vivo OriginOS Clock</button>
+        <button class="chip-btn" onclick="setPreviewClock('serif', this)">iOS Editorial Serif</button>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>What's New in v1.2.0</h2>
+        <p>Engineered for 10-foot living room clarity and instant responsiveness on every TV stick.</p>
+      </div>
+
+      <div class="bento">
+        <div class="card">
+          <div class="card-badge" style="background: rgba(10,132,255,0.16); color: #64b5ff;">🍎</div>
+          <h3>Apple TV (tvOS) UI</h3>
+          <p>22px rounded app cards with specular top sheen, spring-eased focus lift, translucent weather pill, and macOS/tvOS squircle fallback icons.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-badge" style="background: rgba(156,163,175,0.18); color: #e5e7eb;">⚙️</div>
+          <h3>macOS System Settings</h3>
+          <p>TV-scaled macOS settings popover with window traffic lights, grouped inset lists, `#0A84FF` focus bar, and a top-right home screen squircle icon.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-badge" style="background: rgba(48,209,88,0.16); color: #30d158;">🖼️</div>
+          <h3>Daily Google Wallpapers</h3>
+          <p>Automatically checks daily for fresh 1080p wallpapers from Google Chromecast Ambient Backdrop (with Bing Daily fallback) and rotates them smoothly.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-badge" style="background: rgba(255,106,43,0.18); color: #ffb088;">🎬</div>
+          <h3>Smooth Push-Up Drawer</h3>
+          <p>Scrolling down gently lifts and scales the clock and weather widget, expanding the apps drawer to show 2 full rows with a soft top fade.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-badge" style="background: rgba(191,90,242,0.18); color: #d896ff;">🕒</div>
+          <h3>iOS &amp; Vivo Clock Styles</h3>
+          <p>Cycle between iOS Lock Screen Classic, Rounded, Wide, Editorial Serif, Vivo OriginOS Lock Screen, Samsung One UI, Minimal, and Neon.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-badge" style="background: rgba(255,159,10,0.18); color: #ffd166;">⚡</div>
+          <h3>60 FPS &amp; RAM Cleaner</h3>
+          <p>Eliminates offscreen blur bottlenecks and redundant scroll reflows, keeping navigation instant even on 1 GB RAM Fire TV Stick Lite hardware.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="container">
+      <div class="section-head">
+        <h2>Visual Showcase</h2>
+        <p>Clean 1080p interface designed for effortless D-Pad navigation.</p>
+      </div>
+      <div class="shots">
+        <div class="shot">
+          <img src="screenshots/01_home_screen_clean.png" alt="On Fire Home Screen" loading="lazy" />
+          <div class="shot-cap">Minimalist Clock &amp; Live Google Weather</div>
+        </div>
+        <div class="shot">
+          <img src="screenshots/02_apps_drawer_5_cards.png" alt="5-Card Apps Drawer" loading="lazy" />
+          <div class="shot-cap">5-Card Ergonomic App Grid</div>
+        </div>
+        <div class="shot">
+          <img src="screenshots/03_apps_fade_before_weather.png" alt="Apps Fade Transition" loading="lazy" />
+          <div class="shot-cap">Smooth Fade Before Weather Widget</div>
+        </div>
+        <div class="shot">
+          <img src="screenshots/04_settings_menu_50pct_transparent.png" alt="Settings Drawer" loading="lazy" />
+          <div class="shot-cap">Quick Settings &amp; Direct Fire TV Preferences</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="container">
+      <div class="download-box">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <h2>Download On Fire v1.2.0</h2>
+          <p>All builds are dual-signed (v1/v2/v3) and ready for Downloader or ADB sideloading.</p>
+        </div>
+
+        <div class="dl-grid">
+          <a class="dl-card" href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk">
+            <div>
+              <span class="dl-tag tag-fire">Fire TV Stick</span>
+              <h3>Fire OS 7 / 8 Build</h3>
+              <p>Optimized for Fire TV Stick Lite, 4K, 4K Max, and Fire TV Cube (minSdk 22, targetSdk 28).</p>
+            </div>
+            <span class="dl-btn">Download APK ↓</span>
+          </a>
+
+          <a class="dl-card" href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk">
+            <div>
+              <span class="dl-tag tag-gtv">Google TV &amp; Android TV</span>
+              <h3>Universal Modern Build</h3>
+              <p>Recommended for Google TV, Chromecast, Nvidia Shield, Mi Box, and Android TV 9–14+.</p>
+            </div>
+            <span class="dl-btn">Download APK ↓</span>
+          </a>
+
+          <a class="dl-card" href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-Legacy-AndroidTV-FireOS5.apk">
+            <div>
+              <span class="dl-tag tag-legacy">Legacy Devices</span>
+              <h3>Fire OS 5 / Android TV 5–8</h3>
+              <p>Compatibility build for 1st/2nd Gen Fire TV Sticks and older Android TV boxes.</p>
+            </div>
+            <span class="dl-btn">Download APK ↓</span>
+          </a>
+        </div>
+
+        <div class="adb-bar">
+          <span id="adb-cmd">adb install -r OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk</span>
+          <button class="chip-btn" onclick="copyAdb(this)">Copy ADB Command</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      On Fire Leanback TV Launcher v1.2.0 • MIT License •
+      <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher" target="_blank" rel="noopener" style="text-decoration: underline;">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <script>
+    function updatePreviewClock() {
+      const now = new Date();
+      const h = String(now.getHours() % 12 || 12).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const el = document.getElementById('preview-clock');
+      const dateEl = document.getElementById('preview-date');
+      if (el) el.textContent = h + ':' + m;
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      }
+    }
+    updatePreviewClock();
+    setInterval(updatePreviewClock, 15000);
+
+    function setPreviewClock(style, btn) {
+      const clock = document.getElementById('preview-clock');
+      if (!clock) return;
+      clock.classList.remove('face-vivo', 'face-serif');
+      if (style === 'vivo') clock.classList.add('face-vivo');
+      if (style === 'serif') clock.classList.add('face-serif');
+      document.querySelectorAll('.preview-controls .chip-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function copyAdb(btn) {
+      const text = document.getElementById('adb-cmd').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy ADB Command'; }, 1800);
+        });
+      }
+    }
+  </script>
 </body>
 </html>
