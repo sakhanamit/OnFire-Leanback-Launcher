@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v1.1.0-FF4B2B?style=for-the-badge&logo=rocket" alt="Latest Release" />
+    <img src="https://img.shields.io/badge/Release-v1.2.0-FF4B2B?style=for-the-badge&logo=rocket" alt="Latest Release" />
   </a>
   <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/stargazers">
     <img src="https://img.shields.io/badge/Fire%20OS-5%20%7C%206%20%7C%207%20%7C%208-FF9900?style=for-the-badge&logo=amazon" alt="Fire OS" />
@@ -32,15 +32,15 @@
 <br>
 
 <p align="center">
-  <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.1/OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk">
+  <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk">
     <img src="https://img.shields.io/badge/Download_For_Fire_TV_Stick-FF9900?style=for-the-badge&logo=amazon&logoColor=white" height="38" alt="Download Fire TV Stick APK" />
   </a>
   &nbsp;&nbsp;
-  <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.1/OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk">
+  <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk">
     <img src="https://img.shields.io/badge/Download_For_Google_TV_%26_Android_TV-0080FF?style=for-the-badge&logo=google&logoColor=white" height="38" alt="Download Google TV APK" />
   </a>
   &nbsp;&nbsp;
-  <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.1/OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk">
+  <a href="https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-Legacy-AndroidTV-FireOS5.apk">
     <img src="https://img.shields.io/badge/Download_Legacy_FireOS_5-6B7280?style=for-the-badge&logo=android&logoColor=white" height="38" alt="Download Legacy Fire OS 5 APK" />
   </a>
 </p>
@@ -49,26 +49,21 @@
 
 ---
 
-## 🌟 What's New in v1.1.0 (Changelog)
+## 🌟 What's New in v1.2.0 (Changelog)
 
-- 🚀 **Zero-Lag & Zero-Flicker Hardware Engine**:
-  - Removed all artificial `translateZ(0)` and `will-change: transform` layer promotions that caused texture thrashing on entry-level Mali-G52 GPUs (Fire TV Stick Lite & 4K).
-  - Eliminated expensive CSS blur filters (`backdrop-filter`) across the launcher, ensuring locked **60 FPS** frame rates.
-  - Replaced JavaScript per-card opacity calculation loops (`requestAnimationFrame`) with pure hardware compositor scrolling.
-- 🌤️ **Enlarged High-Visibility Weather Widget**:
-  - Weather widget increased in size with a **44×44px** Google Weather icon, **4xl bold temperature**, and **2xl condition & city** typography for effortless 10-foot viewing.
-- 📌 **Pinned Stationary Applications Header**:
-  - The "Applications" and "Press UP to hide apps" navigation header is now pinned at the top and never scrolls up.
-- 🛡️ **Protected Weather & Clock Viewport**:
-  - Application cards are strictly clipped within the lower section (`top: 745px; overflow: hidden`) with a subtle hardware fade mask. **No cards or headers ever scroll above or block the weather widget and clock**.
-- 🔍 **Refined Spotlight Weather Search**:
-  - Cleaned up footer branding in the weather location modal to display only essential remote D-Pad navigation controls.
-- 📱 **Row 1 Recently Opened Apps & All Apps Grid**:
-  - The first row dynamically prioritizes your most recently launched apps and ends with **"Show All Apps"** to view all installed apps excluding system background packages.
-- 🎬 **Official Prime Video 16:9 Banner**:
-  - Dedicated custom Prime Video banner tile with official branding and gradient backdrop.
-- ⚙️ **Enhanced Settings Menu**:
-  - Upgraded to a clean, large gear icon and high-contrast list-style settings menu.
+- 🍎 **Apple TV (tvOS) UI & Squircle App Tiles**:
+  - Redesigned the launcher with Apple TV-inspired translucent pills, `22px` rounded app cards with specular top sheen, spring-eased focus lift, and macOS/tvOS squircle icon cards.
+- 🖥️ **macOS System Settings Menu & Top-Right Settings Icon**:
+  - Replaced the settings drawer with a TV-scaled **macOS System Settings** popover featuring window traffic lights, grouped inset sections, Apple system color squircle badges, and `#0A84FF` focus highlights.
+  - Added an easily visible **macOS Settings squircle icon** in the top-right corner of the home screen with a matching squircle popup focus effect.
+- 🎬 **Smooth Clock/Weather Push-Up & Expanded Apps Drawer**:
+  - Scrolling down for apps smoothly lifts and scales (`0.88x`) the clock and weather widget, expanding the apps drawer to show **2 full rows** with a smooth top fade before reaching the weather pill.
+- 🖼️ **Daily Google Wallpaper Engine**:
+  - Automatically checks daily for fresh 1080p wallpapers from Google Chromecast / Google TV Ambient Backdrop (with Bing Daily 1080p fallback) and rotates them on a configurable schedule.
+- 🕒 **New iOS & Vivo Lock Screen Clock Styles**:
+  - Added **iOS Lock Screen Rounded**, **iOS Lock Screen Wide**, and **Vivo OriginOS Lock Screen** alongside **iOS Lock Screen Classic**, **iOS Editorial Serif**, **Vivo OriginOS Geometric**, **Samsung One UI Modern**, **iOS Clean Minimal 100**, and **Cyber Neon Glow**.
+- 🚀 **60 FPS Navigation & Reliability Fixes**:
+  - Removed expensive offscreen `backdrop-filter` blurs, optimized row-only drawer scrolling, fixed Prime Video native app launch priority, and fixed modal double-triggers and keyboard search input.
 
 ---
 
@@ -170,9 +165,9 @@ Free up RAM instantly before opening demanding streaming apps or cloud gaming se
 
 1. Install the **Downloader** app from the Amazon Appstore or Google Play Store.
 2. Open Downloader and enter the direct download URL for your device:
-   - **Fire TV Stick (Lite, 4K, Max)**: `https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.1/OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk`
-   - **Google TV & Android TV 9–14+**: `https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.1/OnFire-v1.1-Universal-GoogleTV-AndroidTV.apk`
-   - **Legacy Fire OS 5 & Android TV 5–8**: `https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.1/OnFire-v1.1-Legacy-AndroidTV-FireOS5.apk`
+   - **Fire TV Stick (Lite, 4K, Max)**: `https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk`
+   - **Google TV & Android TV 9–14+**: `https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-Universal-GoogleTV-AndroidTV.apk`
+   - **Legacy Fire OS 5 & Android TV 5–8**: `https://github.com/sakhanamit/OnFire-Leanback-Launcher/raw/main/releases/v1.2/OnFire-v1.2-Legacy-AndroidTV-FireOS5.apk`
 3. Click **Install**, then grant the install unknown apps permission.
 </details>
 
@@ -186,7 +181,7 @@ Free up RAM instantly before opening demanding streaming apps or cloud gaming se
 adb connect 192.168.0.XXX:5555
 
 # 2. Install the signed APK
-adb install -r OnFire-v1.1-FireTV-Stick-Lite-4K-FireOS7.apk
+adb install -r OnFire-v1.2-FireTV-Stick-Lite-4K-FireOS7.apk
 
 # 3. Launch On Fire immediately
 adb shell am start -n com.onfire.launcher/.MainActivity
